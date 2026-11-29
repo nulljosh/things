@@ -36,7 +36,10 @@ def shelf(i, sh):
     for it in items:
         by = f'<span>{e(it["by"])}</span>' if it.get('by') else ''
         if books:
-            out.append(f'<li><img class="cover" src="{it["img"]}" alt="" width="90" height="136" loading="lazy" decoding="async"><b>{e(it["name"])}</b>{by}</li>')
+            now = '<i class="now">Reading now</i>' if it.get('reading') else ''
+            cover = (f'<img class="cover" src="{it["img"]}" alt="" width="90" height="136" loading="lazy" decoding="async">' if it.get('img')
+                     else f'<span class="cover blank">{e(it["name"])}</span>')
+            out.append(f'<li>{now}{cover}<b>{e(it["name"])}</b>{by}</li>')
         else:
             w, h = icon_dims(it['img'])
             out.append(f'<li><div class="tile"><img src="{it["img"]}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async"></div><b>{e(it["name"])}</b>{by}</li>')

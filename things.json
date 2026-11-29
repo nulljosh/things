@@ -147,6 +147,24 @@
   "shelf": "Books",
   "items": [
    {
+    "name": "Einstein and Relativity: The Big Idea",
+    "by": "Paul Strathern",
+    "img": "images/einstein-and-relativity-the-big-idea.jpg",
+    "goodreads": "340124",
+    "reading": true
+   },
+   {
+    "name": "Video Game Design For Dummies",
+    "img": "images/video-game-design-for-dummies.jpg",
+    "reading": true
+   },
+   {
+    "name": "Claude For Dummies",
+    "by": "Stephanie Diamond",
+    "img": "images/claude-for-dummies.svg",
+    "reading": true
+   },
+   {
     "name": "Trading For Canadians For Dummies",
     "by": "Michael Griffis",
     "img": "images/trading-for-canadians-for-dummies.jpg"
@@ -247,18 +265,9 @@
     "img": "images/writing-a-c-compiler.jpg"
    },
    {
-    "name": "Video Game Design For Dummies",
-    "img": "images/video-game-design-for-dummies.jpg"
-   },
-   {
     "name": "ChatGPT For Dummies",
     "by": "Pam Baker",
     "img": "images/chatgpt-for-dummies.jpg"
-   },
-   {
-    "name": "Claude For Dummies",
-    "by": "Stephanie Diamond",
-    "img": "images/claude-for-dummies.svg"
    }
   ]
  },
@@ -280,8 +289,8 @@
     "img": "images/icons/acoustic-guitar.webp"
    },
    {
-    "name": "Cruiser board",
-    "img": "images/icons/cruiser-board.webp"
+    "name": "Longboard",
+    "img": "images/icons/longboard.webp"
    },
    {
     "name": "Pinocchio puppet",

@@ -6,13 +6,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <title>Things. Everything Joshua Trommel uses.</title>
-<meta name="description" content="Everything I use. 55 things on 6 shelves, nothing more.">
+<meta name="description" content="Everything I use. 56 things on 6 shelves, nothing more.">
 <link rel="icon" type="image/svg+xml" href="pwa/favicon.svg">
 <link rel="canonical" href="https://things.jaybulb.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://things.jaybulb.com/">
 <meta property="og:title" content="Things. Everything Joshua Trommel uses.">
-<meta property="og:description" content="Everything I use. 55 things on 6 shelves, nothing more.">
+<meta property="og:description" content="Everything I use. 56 things on 6 shelves, nothing more.">
 <meta property="og:image" content="https://things.jaybulb.com/images/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -22,34 +22,34 @@
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="brand/tokens.css?v=20261020">
 <style>
-:root{--bg:#fff;--fg:#0b0b0c;--sub:#5d6168;--line:#e5e7eb;--tile:#f3f4f6;--tile-2:#eceef1;--dark:#101113;--dark-sub:#9aa0a8;--dark-line:#26282c;
+:root{--g4:4px;--g8:8px;--g12:12px;--g16:16px;--g24:24px;--g32:32px;--g48:48px;--bg:#fff;--fg:#1d1d1f;--sub:#6e6e73;--line:#e5e5ea;--tile:#f5f5f7;--tile-2:#f5f5f7;--dark:#101113;--dark-sub:#9aa0a8;--dark-line:#26282c;
   --accent:var(--bulb);--r:28px;--ease:cubic-bezier(.2,.7,.2,1);--ledge:#e1e4e8;--ledge-hi:#f4f5f7;--on-fg:#fff;--glass:color-mix(in srgb,#fff 78%,transparent);
   --sky:linear-gradient(#eef1f5,#f7f8fa 60%,#eceff3);--clear:#fff;--band:var(--dark);--shadow:rgba(16,18,24,.25)}
-@media (prefers-color-scheme:dark){html h1 em{color:var(--bulb);background:none}:root{--bg:#0c0d0f;--fg:#f2f3f5;--sub:#9ca1a9;--line:#24262b;--tile:#17181b;--tile-2:#131417;--ledge:#2a2c31;--ledge-hi:#34363b;
-  --on-fg:#0c0d0f;--glass:color-mix(in srgb,#1a1b1f 72%,transparent);--sky:linear-gradient(#16181c,#101114 60%,#0e0f12);--clear:#0e0f12;--band:#15161a;--dark-line:#26282d;--shadow:rgba(0,0,0,.6)}}
+@media (prefers-color-scheme:dark){html h1 em{color:var(--bulb);background:none}:root{--bg:#000;--fg:#f5f5f7;--sub:#a1a1a6;--line:#2c2c2e;--tile:#1c1c1e;--tile-2:#1c1c1e;--ledge:#2a2c31;--ledge-hi:#34363b;
+  --on-fg:#000;--glass:color-mix(in srgb,#1c1c1e 72%,transparent);--sky:linear-gradient(#141416,#0a0a0b 60%,#070708);--clear:#070708;--band:#1c1c1e;--dark-line:#26282d;--shadow:rgba(0,0,0,.6)}}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:88px}
 body{margin:0;font-family:var(--font);background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;line-height:1.5}
 ::selection{background:var(--bulb);color:var(--fg)}
 a{color:inherit}
-a:focus-visible,button:focus-visible{outline:3px solid color-mix(in srgb,var(--fg) 40%,transparent);outline-offset:3px;border-radius:999px}
-.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:var(--fg);color:var(--on-fg);padding:8px 14px;border-radius:999px}
+a:focus-visible,button:focus-visible{outline:4px solid color-mix(in srgb,var(--fg) 30%,transparent);outline-offset:2px;border-radius:999px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:var(--fg);color:var(--on-fg);padding:8px 16px;border-radius:999px}
 
 /* nav: one floating pill */
-.nav{position:fixed;z-index:5;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:6px 6px 6px 16px;
-  background:var(--glass);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);
+.nav{position:fixed;z-index:5;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:4px 4px 4px 16px;
+  background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
   border:1px solid color-mix(in srgb,var(--fg) 8%,transparent);border-radius:999px;box-shadow:0 8px 30px -12px var(--shadow);max-width:calc(100% - 24px)}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:-.01em;text-decoration:none;margin-right:8px}
 .brand img{width:18px;height:26px}
 .nav nav{display:flex}
-.nav nav a{text-decoration:none;font-size:14px;color:var(--sub);padding:8px 10px;border-radius:999px;white-space:nowrap;transition:color .2s,background-color .2s}
+.nav nav a{display:inline-flex;align-items:center;height:36px;text-decoration:none;font-size:14px;color:var(--sub);padding:0 12px;border-radius:999px;white-space:nowrap;transition:color .2s,background-color .2s}
 .nav nav a:hover,.nav nav a[aria-current]{color:var(--fg);background:var(--tile)}
 .nav nav a[aria-current]{font-weight:600}
 .pill{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:var(--fg);color:var(--on-fg);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
 
 /* hero: a card of sky with the things themselves drifting at three depths */
-.hero{position:relative;isolation:isolate;overflow:hidden;margin:10px;border-radius:var(--r);min-height:min(860px,calc(100svh - 20px));
-  display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 24px 96px;
+.hero{position:relative;isolation:isolate;overflow:hidden;margin:12px;border-radius:var(--r);min-height:min(860px,calc(100svh - 24px));
+  display:flex;align-items:center;justify-content:center;text-align:center;padding:128px 24px 96px;
   background:radial-gradient(ellipse 50% 42% at 50% 46%,var(--clear) 30%,transparent 100%),
              radial-gradient(ellipse 36% 30% at 50% 8%,color-mix(in srgb,var(--bulb) 30%,transparent),transparent 70%),
              var(--sky)}
@@ -68,22 +68,22 @@ a:focus-visible,button:focus-visible{outline:3px solid color-mix(in srgb,var(--f
 .float.d3{--k:26}
 .float img{display:block;width:100%}
 .hero-copy{position:relative;max-width:900px}
-.label{margin:0 0 18px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
+.label{margin:0 0 16px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
 h1{margin:0;font-size:clamp(46px,8vw,104px);line-height:.98;letter-spacing:-.045em;font-weight:800}
 h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--bulb) 62%,var(--bulb) 92%,transparent 92%);padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .lead{margin:24px auto 0;max-width:34em;font-size:clamp(17px,1.6vw,20px);color:var(--sub)}
-.cta{margin-top:32px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:999px;font-size:16px;font-weight:600;text-decoration:none;transition:transform .2s var(--ease),background-color .2s}
+.cta{margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:999px;font-size:17px;font-weight:500;letter-spacing:-.022em;text-decoration:none;transition:transform .2s var(--ease),background-color .2s}
 .btn:hover{transform:translateY(-1px)}
 .btn.solid{background:var(--fg);color:var(--on-fg)}
 .btn.ghost{background:var(--glass);border:1px solid var(--line)}
 
 /* facts band */
-.facts{margin:0 10px;border-radius:var(--r);background:var(--band);color:#fff;display:grid;grid-template-columns:repeat(4,1fr)}
-.fact{padding:36px 32px;border-right:1px solid var(--dark-line)}
+.facts{margin:0 12px;border-radius:var(--r);background:var(--band);color:#fff;display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{padding:32px;border-right:1px solid var(--dark-line)}
 .fact:last-child{border-right:0}
-.fact b{display:block;font-size:clamp(40px,4.4vw,64px);line-height:1;font-weight:800;letter-spacing:-.04em;color:var(--bulb)}
-.fact span{display:block;margin-top:10px;color:var(--dark-sub);font-size:15px}
+.fact b{display:block;font-size:clamp(40px,4.4vw,64px);line-height:1;font-weight:700;letter-spacing:-.04em;color:var(--bulb)}
+.fact span{display:block;margin-top:8px;color:var(--dark-sub);font-size:15px}
 
 /* find: type to filter every shelf */
 .find{position:sticky;top:76px;z-index:3;display:flex;align-items:center;gap:12px;max-width:520px;margin:8px auto 0}
@@ -91,59 +91,61 @@ h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--bulb) 6
   color:var(--fg);font:inherit;font-size:16px;padding:0 20px 0 44px;outline:none;box-shadow:0 8px 30px -18px var(--shadow);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%238a8f97' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E");
   background-repeat:no-repeat;background-position:18px 50%}
-.find input:focus{border-color:color-mix(in srgb,var(--fg) 35%,transparent)}
-.find kbd{position:absolute;right:16px;font:600 12px/1 ui-monospace,"SF Mono",Menlo,monospace;color:var(--sub);border:1px solid var(--line);border-radius:6px;padding:4px 7px;pointer-events:none}
+.find input:focus{border-color:transparent;box-shadow:0 0 0 4px color-mix(in srgb,var(--fg) 30%,transparent)}
+.find kbd{position:absolute;right:16px;font:600 12px/1 ui-monospace,"SF Mono",Menlo,monospace;color:var(--sub);border:1px solid var(--line);border-radius:8px;padding:4px 8px;pointer-events:none}
 .find label{position:relative;flex:1;display:flex;align-items:center}
 .find input:not(:placeholder-shown)+kbd{display:none}
 .none{display:none;text-align:center;padding:72px 0 24px;color:var(--sub);font-size:17px}
-.none b{display:block;color:var(--fg);font-size:22px;letter-spacing:-.02em;margin-bottom:4px}
+.none b{display:block;color:var(--fg);font-size:22px;line-height:28px;letter-spacing:-.02em;margin-bottom:4px}
 [hidden]{display:none!important}
-.js .grid li{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease) calc(var(--i,0) * 40ms),transform .6s var(--ease) calc(var(--i,0) * 40ms)}
+.js .grid li{opacity:0;transform:translateY(24px);transition:opacity .5s var(--ease) calc(var(--i,0) * 40ms),transform .6s var(--ease) calc(var(--i,0) * 40ms)}
 .js .shelf.in .grid li{opacity:1;transform:none}
 
 /* shelves */
-main{max-width:1180px;margin:0 auto;padding:40px 24px 24px}
-.shelf{padding:56px 0 24px}
-.shelf-head{display:flex;align-items:baseline;gap:16px;padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid var(--line)}
-.shelf-head h2{margin:0;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.035em;line-height:1.1;font-weight:800}
-.num{font:600 13px/1 ui-monospace,"SF Mono",Menlo,monospace;color:var(--sub);background:var(--tile);border-radius:999px;padding:6px 10px;align-self:center}
+main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-left)) 24px}
+.shelf{padding:48px 0 24px}
+.shelf-head{display:flex;align-items:baseline;gap:16px;padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid var(--line)}
+.shelf-head h2{margin:0;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.03em;line-height:1.1;font-weight:700}
+.num{font:600 13px/1 ui-monospace,"SF Mono",Menlo,monospace;color:var(--sub);background:var(--tile);border-radius:8px;padding:6px 8px;align-self:center}
 .count{margin-left:auto;color:var(--sub);font-size:15px}
-.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:28px 16px}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:32px 16px}
 .grid li{min-width:0}
-.tile{height:176px;border-radius:22px;background:linear-gradient(160deg,var(--tile),var(--tile-2));display:flex;align-items:center;justify-content:center;overflow:hidden;
-  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 4%,transparent)}
+.tile{height:176px;border-radius:var(--r);background:var(--tile);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .tile img{max-width:82%;height:auto;transition:transform .35s var(--ease);filter:drop-shadow(0 10px 12px rgba(16,18,24,.1))}
 .grid li:hover .tile img{transform:translateY(-5px) scale(1.04)}
-.grid b{display:block;margin-top:12px;font-size:16px;font-weight:650;letter-spacing:-.01em;line-height:1.3}
-.grid span{display:block;font-size:14px;color:var(--sub)}
+.grid b{display:block;margin-top:12px;font-size:17px;font-weight:600;letter-spacing:-.022em;line-height:24px}
+.grid span{display:block;font-size:15px;line-height:20px;color:var(--sub)}
 
 /* books stand on ledges: the ledge is each cell's floor, so a row reads as one shelf */
-.books .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:36px 0}
+.books .grid{grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:32px 0}
 .books li{padding:0}
 .books .cover{display:block;width:90px;height:136px;object-fit:cover;margin:0 auto;border-radius:2px 4px 4px 2px;
   box-shadow:inset 4px 0 0 rgba(255,255,255,.18),0 1px 0 rgba(0,0,0,.25),6px 10px 18px -6px rgba(16,18,24,.35);transition:transform .35s var(--ease);position:relative}
 .books li:hover .cover{transform:translateY(-6px) rotate(-2deg)}
-.books li>span{padding:0 10px}
-.books li>b{margin-top:0;padding:14px 10px 0;border-top:8px solid var(--ledge);box-shadow:inset 0 1px 0 var(--ledge-hi)}
+.books li>span{padding:0 12px}
+.books li{position:relative}
+.now{position:absolute;z-index:1;top:-12px;left:50%;transform:translateX(-50%);font:600 13px/18px var(--font);font-style:normal;white-space:nowrap;background:var(--bulb);color:#1d1d1f;border-radius:8px;padding:2px 8px}
+.cover.blank{display:flex;align-items:center;justify-content:center;padding:8px;text-align:center;font-size:13px;line-height:18px;font-weight:600;background:var(--tile);color:var(--fg)}
+.books li>b{margin-top:0;padding:16px 12px 0;border-top:8px solid var(--ledge);box-shadow:inset 0 1px 0 var(--ledge-hi)}
 
 /* footer */
-.foot{margin:48px 10px 10px;border-radius:var(--r);background:var(--bulb);color:#0b0b0c;--fg:#0b0b0c;padding:56px 40px 32px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
-.foot h2{margin:0;font-size:clamp(32px,4vw,56px);line-height:1;letter-spacing:-.04em;font-weight:800}
+.foot{margin:48px 12px max(12px,env(safe-area-inset-bottom));border-radius:var(--r);background:var(--bulb);color:#0b0b0c;--fg:#0b0b0c;padding:48px 48px 32px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+.foot h2{margin:0;font-size:clamp(32px,4vw,56px);line-height:1.04;letter-spacing:-.035em;font-weight:700}
 .foot p{margin:12px 0 0;max-width:32em}
 .foot nav{display:flex;gap:8px;flex-wrap:wrap}
-.foot nav a{display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:999px;background:#0b0b0c;color:#fff;text-decoration:none;font-weight:600}
-.foot small{grid-column:1/-1;color:color-mix(in srgb,var(--fg) 70%,transparent);font-size:13px;border-top:1px solid color-mix(in srgb,var(--fg) 14%,transparent);padding-top:20px}
+.foot nav a{display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:999px;background:#1d1d1f;color:#fff;text-decoration:none;font-size:17px;font-weight:500;letter-spacing:-.022em}
+.foot small{grid-column:1/-1;color:color-mix(in srgb,var(--fg) 70%,transparent);font-size:13px;border-top:1px solid color-mix(in srgb,var(--fg) 14%,transparent);padding-top:24px}
 
 @media (max-width:980px){.float.d1{display:none}
   .nav nav{overflow-x:auto;scrollbar-width:none;max-width:calc(100vw - 210px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent);mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent)}
   .nav nav::-webkit-scrollbar{display:none}.brand span{display:none}.brand{margin-right:2px}}
 @media (max-width:760px){
-  .facts{grid-template-columns:repeat(2,1fr)}.fact:nth-child(2){border-right:0}.fact:nth-child(-n+2){border-bottom:1px solid var(--dark-line)}.fact{padding:28px 22px}
+  .facts{grid-template-columns:repeat(2,1fr)}.fact:nth-child(2){border-right:0}.fact:nth-child(-n+2){border-bottom:1px solid var(--dark-line)}.fact{padding:24px 20px}
   .float{width:calc(var(--w) * .6)}.float.mid{display:none}
-  .hero{padding:120px 18px 150px;min-height:0}
+  .hero{padding:128px 20px 152px;min-height:0}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{height:140px}
   .books .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.books .cover{width:76px;height:115px}
-  .foot{grid-template-columns:1fr;padding:40px 24px 24px}
+  .foot{grid-template-columns:1fr;padding:32px 24px 24px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .grid li{opacity:1;transform:none}.float{transform:translate(-50%,-50%) rotate(var(--r));animation:none}*{transition:none!important}}
 </style>
@@ -174,7 +176,7 @@ main{max-width:1180px;margin:0 auto;padding:40px 24px 24px}
   <div class="hero-copy">
     <p class="label">Things, by Joshua Trommel</p>
     <h1>Everything I use.<br><em>Nothing more.</em></h1>
-    <p class="lead">55 things on 6 shelves, from the Mac on my desk to the books by my bed. No affiliate links, nothing for sale.</p>
+    <p class="lead">56 things on 6 shelves, from the Mac on my desk to the books by my bed. No affiliate links, nothing for sale.</p>
     <div class="cta">
       <a class="btn solid" href="#list">See the shelves</a>
       <a class="btn ghost" href="https://jaybulb.com/#apps">What I make</a>
@@ -183,9 +185,9 @@ main{max-width:1180px;margin:0 auto;padding:40px 24px 24px}
 </section>
 
 <section class="facts" aria-label="In numbers">
-  <div class="fact"><b data-n="55">55</b><span>things, all of them</span></div>
+  <div class="fact"><b data-n="56">56</b><span>things, all of them</span></div>
   <div class="fact"><b data-n="6">6</b><span>shelves</span></div>
-  <div class="fact"><b data-n="23">23</b><span>books, mostly Michael Lewis</span></div>
+  <div class="fact"><b data-n="24">24</b><span>books, mostly Michael Lewis</span></div>
   <div class="fact"><b>0</b><span>trackers on this page</span></div>
 </section>
 
@@ -238,8 +240,11 @@ main{max-width:1180px;margin:0 auto;padding:40px 24px 24px}
 </ul>
 </section>
 <section class="shelf books" id="books" aria-labelledby="h-books">
-<header class="shelf-head"><span class="num">05</span><h2 id="h-books">Books</h2><span class="count">23 things</span></header>
+<header class="shelf-head"><span class="num">05</span><h2 id="h-books">Books</h2><span class="count">24 things</span></header>
 <ul class="grid">
+<li><i class="now">Reading now</i><img class="cover" src="images/einstein-and-relativity-the-big-idea.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>Einstein and Relativity: The Big Idea</b><span>Paul Strathern</span></li>
+<li><i class="now">Reading now</i><img class="cover" src="images/video-game-design-for-dummies.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>Video Game Design For Dummies</b></li>
+<li><i class="now">Reading now</i><img class="cover" src="images/claude-for-dummies.svg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>Claude For Dummies</b><span>Stephanie Diamond</span></li>
 <li><img class="cover" src="images/trading-for-canadians-for-dummies.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>Trading For Canadians For Dummies</b><span>Michael Griffis</span></li>
 <li><img class="cover" src="images/accounting-for-canadians-for-dummies.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>Accounting For Canadians For Dummies</b><span>Cecile Laurin</span></li>
 <li><img class="cover" src="images/calculus-for-dummies.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>Calculus For Dummies</b><span>Mark Ryan</span></li>
@@ -260,9 +265,7 @@ main{max-width:1180px;margin:0 auto;padding:40px 24px 24px}
 <li><img class="cover" src="images/accidentally-wes-anderson.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>Accidentally Wes Anderson</b><span>Wally Koval</span></li>
 <li><img class="cover" src="images/effective-c.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>Effective C</b><span>Robert C. Seacord</span></li>
 <li><img class="cover" src="images/writing-a-c-compiler.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>Writing a C Compiler</b><span>Nora Sandler</span></li>
-<li><img class="cover" src="images/video-game-design-for-dummies.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>Video Game Design For Dummies</b></li>
 <li><img class="cover" src="images/chatgpt-for-dummies.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>ChatGPT For Dummies</b><span>Pam Baker</span></li>
-<li><img class="cover" src="images/claude-for-dummies.svg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>Claude For Dummies</b><span>Stephanie Diamond</span></li>
 </ul>
 </section>
 <section class="shelf" id="the-rest" aria-labelledby="h-the-rest">
@@ -271,7 +274,7 @@ main{max-width:1180px;margin:0 auto;padding:40px 24px 24px}
 <li><div class="tile"><img src="images/icons/massage-gun.webp" alt="" width="89" height="89" loading="lazy" decoding="async"></div><b>Massage gun</b></li>
 <li><div class="tile"><img src="images/icons/nord-6.webp" alt="" width="52" height="112" loading="lazy" decoding="async"></div><b>Nord 6</b><span>SMOK</span></li>
 <li><div class="tile"><img src="images/icons/acoustic-guitar.webp" alt="" width="54" height="112" loading="lazy" decoding="async"></div><b>Acoustic guitar</b><span>Taylor</span></li>
-<li><div class="tile"><img src="images/icons/cruiser-board.webp" alt="" width="96" height="82" loading="lazy" decoding="async"></div><b>Cruiser board</b></li>
+<li><div class="tile"><img src="images/icons/longboard.webp" alt="" width="99" height="80" loading="lazy" decoding="async"></div><b>Longboard</b></li>
 <li><div class="tile"><img src="images/icons/pinocchio-puppet.webp" alt="" width="65" height="112" loading="lazy" decoding="async"></div><b>Pinocchio puppet</b></li>
 <li><div class="tile"><img src="images/icons/sunflowers-print.webp" alt="" width="78" height="101" loading="lazy" decoding="async"></div><b>Sunflowers print</b><span>Vincent van Gogh</span></li>
 <li><div class="tile"><img src="images/icons/bowl-of-oranges-print.webp" alt="" width="77" height="103" loading="lazy" decoding="async"></div><b>Bowl of oranges print</b></li>
@@ -285,7 +288,7 @@ main{max-width:1180px;margin:0 auto;padding:40px 24px 24px}
     <p>Things is a page from Jaybulb, one person in Langley, BC making small software that costs 99 cents or nothing.</p>
   </div>
   <nav aria-label="Elsewhere"><a href="https://jaybulb.com/#apps">Apps</a><a href="https://github.com/nulljosh/things">GitHub</a><a href="mailto:info@jaybulb.com">Email</a></nav>
-  <small>&copy; 2026 Joshua Trommel &middot; Made in Langley, BC &middot; Nothing here tracks you. &middot; Updated 29 Nov 2026 &middot; v1.6.0</small>
+  <small>&copy; 2026 Joshua Trommel &middot; Made in Langley, BC &middot; Nothing here tracks you. &middot; Updated 29 Nov 2026 &middot; v1.7.0</small>
 </footer>
 
 <script>
