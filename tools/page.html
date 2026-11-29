@@ -4,7 +4,7 @@
 <!-- Built by tools/build.py from tools/page.html and things.json. Edit those, not index.html. -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="color-scheme" content="only light">
+<meta name="color-scheme" content="light dark">
 <title>Things. Everything Joshua Trommel uses.</title>
 <meta name="description" content="Everything I use. {{TOTAL}} things on {{SHELVES}} shelves, nothing more.">
 <link rel="icon" type="image/svg+xml" href="pwa/favicon.svg">
@@ -13,38 +13,46 @@
 <meta property="og:url" content="https://things.jaybulb.com/">
 <meta property="og:title" content="Things. Everything Joshua Trommel uses.">
 <meta property="og:description" content="Everything I use. {{TOTAL}} things on {{SHELVES}} shelves, nothing more.">
-<meta property="og:image" content="https://things.jaybulb.com/pwa/og-image.jpg">
+<meta property="og:image" content="https://things.jaybulb.com/images/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
+<script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="brand/tokens.css?v=20261020">
 <style>
 :root{--bg:#fff;--fg:#0b0b0c;--sub:#5d6168;--line:#e5e7eb;--tile:#f3f4f6;--tile-2:#eceef1;--dark:#101113;--dark-sub:#9aa0a8;--dark-line:#26282c;
-  --accent:var(--bulb);--r:28px;--ease:cubic-bezier(.2,.7,.2,1)}
+  --accent:var(--bulb);--r:28px;--ease:cubic-bezier(.2,.7,.2,1);--ledge:#e1e4e8;--ledge-hi:#f4f5f7;--on-fg:#fff;--glass:color-mix(in srgb,#fff 78%,transparent);
+  --sky:linear-gradient(#eef1f5,#f7f8fa 60%,#eceff3);--clear:#fff;--band:var(--dark);--shadow:rgba(16,18,24,.25)}
+@media (prefers-color-scheme:dark){html h1 em{color:var(--bulb);background:none}:root{--bg:#0c0d0f;--fg:#f2f3f5;--sub:#9ca1a9;--line:#24262b;--tile:#17181b;--tile-2:#131417;--ledge:#2a2c31;--ledge-hi:#34363b;
+  --on-fg:#0c0d0f;--glass:color-mix(in srgb,#1a1b1f 72%,transparent);--sky:linear-gradient(#16181c,#101114 60%,#0e0f12);--clear:#0e0f12;--band:#15161a;--dark-line:#26282d;--shadow:rgba(0,0,0,.6)}}
 *,*::before,*::after{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:88px}
 body{margin:0;font-family:var(--font);background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;line-height:1.5}
 ::selection{background:var(--bulb);color:var(--fg)}
 a{color:inherit}
 a:focus-visible,button:focus-visible{outline:3px solid color-mix(in srgb,var(--fg) 40%,transparent);outline-offset:3px;border-radius:999px}
-.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:var(--fg);color:#fff;padding:8px 14px;border-radius:999px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:var(--fg);color:var(--on-fg);padding:8px 14px;border-radius:999px}
 
 /* nav: one floating pill */
 .nav{position:fixed;z-index:5;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:6px 6px 6px 16px;
-  background:color-mix(in srgb,#fff 78%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);
-  border:1px solid color-mix(in srgb,var(--fg) 8%,transparent);border-radius:999px;box-shadow:0 8px 30px -12px rgba(16,18,24,.25);max-width:calc(100% - 24px)}
+  background:var(--glass);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);
+  border:1px solid color-mix(in srgb,var(--fg) 8%,transparent);border-radius:999px;box-shadow:0 8px 30px -12px var(--shadow);max-width:calc(100% - 24px)}
 .brand{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:-.01em;text-decoration:none;margin-right:8px}
 .brand img{width:18px;height:26px}
 .nav nav{display:flex}
 .nav nav a{text-decoration:none;font-size:14px;color:var(--sub);padding:8px 10px;border-radius:999px;white-space:nowrap;transition:color .2s,background-color .2s}
-.nav nav a:hover{color:var(--fg);background:var(--tile)}
-.pill{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:var(--fg);color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.nav nav a:hover,.nav nav a[aria-current]{color:var(--fg);background:var(--tile)}
+.nav nav a[aria-current]{font-weight:600}
+.pill{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:var(--fg);color:var(--on-fg);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
 
 /* hero: a card of sky with the things themselves drifting at three depths */
 .hero{position:relative;isolation:isolate;overflow:hidden;margin:10px;border-radius:var(--r);min-height:min(860px,calc(100svh - 20px));
   display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 24px 96px;
-  background:radial-gradient(ellipse 50% 42% at 50% 46%,#fff 30%,transparent 100%),
+  background:radial-gradient(ellipse 50% 42% at 50% 46%,var(--clear) 30%,transparent 100%),
              radial-gradient(ellipse 36% 30% at 50% 8%,color-mix(in srgb,var(--bulb) 30%,transparent),transparent 70%),
-             linear-gradient(#eef1f5,#f7f8fa 60%,#eceff3)}
+             var(--sky)}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
   background-image:radial-gradient(color-mix(in srgb,var(--fg) 9%,transparent) 1px,transparent 1.4px);background-size:18px 18px;
   -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,transparent 35%,#000 100%);mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,transparent 35%,#000 100%)}
@@ -67,15 +75,31 @@ h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--bulb) 6
 .cta{margin-top:32px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:999px;font-size:16px;font-weight:600;text-decoration:none;transition:transform .2s var(--ease),background-color .2s}
 .btn:hover{transform:translateY(-1px)}
-.btn.solid{background:var(--fg);color:#fff}
-.btn.ghost{background:color-mix(in srgb,#fff 70%,transparent);border:1px solid var(--line)}
+.btn.solid{background:var(--fg);color:var(--on-fg)}
+.btn.ghost{background:var(--glass);border:1px solid var(--line)}
 
 /* facts band */
-.facts{margin:0 10px;border-radius:var(--r);background:var(--dark);color:#fff;display:grid;grid-template-columns:repeat(4,1fr)}
+.facts{margin:0 10px;border-radius:var(--r);background:var(--band);color:#fff;display:grid;grid-template-columns:repeat(4,1fr)}
 .fact{padding:36px 32px;border-right:1px solid var(--dark-line)}
 .fact:last-child{border-right:0}
 .fact b{display:block;font-size:clamp(40px,4.4vw,64px);line-height:1;font-weight:800;letter-spacing:-.04em;color:var(--bulb)}
 .fact span{display:block;margin-top:10px;color:var(--dark-sub);font-size:15px}
+
+/* find: type to filter every shelf */
+.find{position:sticky;top:76px;z-index:3;display:flex;align-items:center;gap:12px;max-width:520px;margin:8px auto 0}
+.find input{flex:1;height:48px;border-radius:999px;border:1px solid var(--line);background:var(--glass);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+  color:var(--fg);font:inherit;font-size:16px;padding:0 20px 0 44px;outline:none;box-shadow:0 8px 30px -18px var(--shadow);
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%238a8f97' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:18px 50%}
+.find input:focus{border-color:color-mix(in srgb,var(--fg) 35%,transparent)}
+.find kbd{position:absolute;right:16px;font:600 12px/1 ui-monospace,"SF Mono",Menlo,monospace;color:var(--sub);border:1px solid var(--line);border-radius:6px;padding:4px 7px;pointer-events:none}
+.find label{position:relative;flex:1;display:flex;align-items:center}
+.find input:not(:placeholder-shown)+kbd{display:none}
+.none{display:none;text-align:center;padding:72px 0 24px;color:var(--sub);font-size:17px}
+.none b{display:block;color:var(--fg);font-size:22px;letter-spacing:-.02em;margin-bottom:4px}
+[hidden]{display:none!important}
+.js .grid li{opacity:0;transform:translateY(14px);transition:opacity .5s var(--ease) calc(var(--i,0) * 40ms),transform .6s var(--ease) calc(var(--i,0) * 40ms)}
+.js .shelf.in .grid li{opacity:1;transform:none}
 
 /* shelves */
 main{max-width:1180px;margin:0 auto;padding:40px 24px 24px}
@@ -86,7 +110,7 @@ main{max-width:1180px;margin:0 auto;padding:40px 24px 24px}
 .count{margin-left:auto;color:var(--sub);font-size:15px}
 .grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:28px 16px}
 .grid li{min-width:0}
-.tile{height:176px;border-radius:22px;background:linear-gradient(160deg,#f7f8fa,var(--tile-2));display:flex;align-items:center;justify-content:center;overflow:hidden;
+.tile{height:176px;border-radius:22px;background:linear-gradient(160deg,var(--tile),var(--tile-2));display:flex;align-items:center;justify-content:center;overflow:hidden;
   box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 4%,transparent)}
 .tile img{max-width:82%;height:auto;transition:transform .35s var(--ease);filter:drop-shadow(0 10px 12px rgba(16,18,24,.1))}
 .grid li:hover .tile img{transform:translateY(-5px) scale(1.04)}
@@ -100,17 +124,19 @@ main{max-width:1180px;margin:0 auto;padding:40px 24px 24px}
   box-shadow:inset 4px 0 0 rgba(255,255,255,.18),0 1px 0 rgba(0,0,0,.25),6px 10px 18px -6px rgba(16,18,24,.35);transition:transform .35s var(--ease);position:relative}
 .books li:hover .cover{transform:translateY(-6px) rotate(-2deg)}
 .books li>span{padding:0 10px}
-.books li>b{margin-top:0;padding:14px 10px 0;border-top:8px solid #e1e4e8;box-shadow:inset 0 1px 0 #f4f5f7}
+.books li>b{margin-top:0;padding:14px 10px 0;border-top:8px solid var(--ledge);box-shadow:inset 0 1px 0 var(--ledge-hi)}
 
 /* footer */
-.foot{margin:48px 10px 10px;border-radius:var(--r);background:var(--bulb);padding:56px 40px 32px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+.foot{margin:48px 10px 10px;border-radius:var(--r);background:var(--bulb);color:#0b0b0c;--fg:#0b0b0c;padding:56px 40px 32px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
 .foot h2{margin:0;font-size:clamp(32px,4vw,56px);line-height:1;letter-spacing:-.04em;font-weight:800}
 .foot p{margin:12px 0 0;max-width:32em}
 .foot nav{display:flex;gap:8px;flex-wrap:wrap}
-.foot nav a{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:999px;background:var(--fg);color:#fff;text-decoration:none;font-weight:600}
+.foot nav a{display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:999px;background:#0b0b0c;color:#fff;text-decoration:none;font-weight:600}
 .foot small{grid-column:1/-1;color:color-mix(in srgb,var(--fg) 70%,transparent);font-size:13px;border-top:1px solid color-mix(in srgb,var(--fg) 14%,transparent);padding-top:20px}
 
-@media (max-width:980px){.nav nav{display:none}.float.d1{display:none}}
+@media (max-width:980px){.float.d1{display:none}
+  .nav nav{overflow-x:auto;scrollbar-width:none;max-width:calc(100vw - 210px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent);mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent)}
+  .nav nav::-webkit-scrollbar{display:none}.brand span{display:none}.brand{margin-right:2px}}
 @media (max-width:760px){
   .facts{grid-template-columns:repeat(2,1fr)}.fact:nth-child(2){border-right:0}.fact:nth-child(-n+2){border-bottom:1px solid var(--dark-line)}.fact{padding:28px 22px}
   .float{width:calc(var(--w) * .6)}.float.mid{display:none}
@@ -119,7 +145,7 @@ main{max-width:1180px;margin:0 auto;padding:40px 24px 24px}
   .books .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.books .cover{width:76px;height:115px}
   .foot{grid-template-columns:1fr;padding:40px 24px 24px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.float{transform:translate(-50%,-50%) rotate(var(--r));animation:none}*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .grid li{opacity:1;transform:none}.float{transform:translate(-50%,-50%) rotate(var(--r));animation:none}*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -146,13 +172,15 @@ main{max-width:1180px;margin:0 auto;padding:40px 24px 24px}
 </section>
 
 <section class="facts" aria-label="In numbers">
-  <div class="fact"><b>{{TOTAL}}</b><span>things, all of them</span></div>
-  <div class="fact"><b>{{SHELVES}}</b><span>shelves</span></div>
-  <div class="fact"><b>{{BOOKS}}</b><span>books, mostly Michael Lewis</span></div>
+  <div class="fact"><b data-n="{{TOTAL}}">{{TOTAL}}</b><span>things, all of them</span></div>
+  <div class="fact"><b data-n="{{SHELVES}}">{{SHELVES}}</b><span>shelves</span></div>
+  <div class="fact"><b data-n="{{BOOKS}}">{{BOOKS}}</b><span>books, mostly Michael Lewis</span></div>
   <div class="fact"><b>0</b><span>trackers on this page</span></div>
 </section>
 
 <main id="list">
+<div class="find" role="search"><label><input id="q" type="search" placeholder="Find a thing" aria-label="Find a thing" autocomplete="off" spellcheck="false"><kbd>/</kbd></label></div>
+<p class="none" id="none" role="status"><b>Nothing by that name.</b>Not everything makes the shelf.</p>
 {{LIST}}
 </main>
 
@@ -162,7 +190,7 @@ main{max-width:1180px;margin:0 auto;padding:40px 24px 24px}
     <p>Things is a page from Jaybulb, one person in Langley, BC making small software that costs 99 cents or nothing.</p>
   </div>
   <nav aria-label="Elsewhere"><a href="https://jaybulb.com/#apps">Apps</a><a href="https://github.com/nulljosh/things">GitHub</a><a href="mailto:info@jaybulb.com">Email</a></nav>
-  <small>&copy; 2026 Joshua Trommel &middot; Made in Langley, BC &middot; Nothing here tracks you.</small>
+  <small>&copy; 2026 Joshua Trommel &middot; Made in Langley, BC &middot; Nothing here tracks you. &middot; Updated {{UPDATED}} &middot; v{{VERSION}}</small>
 </footer>
 
 <script>
@@ -181,6 +209,44 @@ main{max-width:1180px;margin:0 auto;padding:40px 24px 24px}
   hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); mx = -((e.clientX - r.left) / r.width - .5); my = -((e.clientY - r.top) / r.height - .5); go(); });
   hero.addEventListener('pointerleave', () => { mx = my = 0; go(); });
   addEventListener('scroll', () => { sky.style.setProperty('--sy', Math.min(scrollY, innerHeight).toFixed(0)); }, { passive: true });
+})();
+
+// Shelves rise in as they arrive; the nav marks the shelf you're on; the facts count up once.
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const shelves = [...document.querySelectorAll('.shelf')], links = [...document.querySelectorAll('.nav nav a')];
+  shelves.forEach(s => s.querySelectorAll('.grid li').forEach((li, i) => li.style.setProperty('--i', Math.min(i, 12))));
+  const rise = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rise.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
+  shelves.forEach(s => rise.observe(s));
+  const spy = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    links.forEach(a => { const on = a.hash === '#' + e.target.id; on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
+      if (on) a.parentElement.scrollTo({ left: a.offsetLeft - 24, behavior: still ? 'auto' : 'smooth' }); });
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  shelves.forEach(s => spy.observe(s));
+  const facts = document.querySelector('.facts');
+  if (!still) new IntersectionObserver((es, o) => es.forEach(e => {
+    if (!e.isIntersecting) return; o.disconnect();
+    facts.querySelectorAll('b[data-n]').forEach(b => { const n = +b.dataset.n, t0 = performance.now();
+      const f = t => { const k = Math.min(1, (t - t0) / 900); b.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); };
+      b.textContent = 0; requestAnimationFrame(f); });
+  }), { threshold: .4 }).observe(facts);
+})();
+
+// Find: type to narrow every shelf at once; "/" jumps to the box, Escape clears it.
+(() => {
+  const q = document.getElementById('q'), none = document.getElementById('none'), shelves = [...document.querySelectorAll('.shelf')];
+  const norm = t => t.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+  const run = () => {
+    const words = norm(q.value).split(/\s+/).filter(Boolean); let hits = 0;
+    shelves.forEach(s => { let n = 0;
+      s.querySelectorAll('.grid li').forEach(li => { const ok = words.every(w => norm(li.textContent + ' ' + s.id).includes(w)); li.hidden = !ok; n += ok; });
+      s.hidden = !n; s.classList.add('in'); hits += n; });
+    none.style.display = hits ? 'none' : 'block';
+  };
+  q.addEventListener('input', run);
+  q.addEventListener('keydown', e => { if (e.key === 'Escape') { q.value = ''; run(); q.blur(); } });
+  addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== q && !e.metaKey && !e.ctrlKey) { e.preventDefault(); q.focus({ preventScroll: true }); q.scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
 })();
 </script>
 </body>

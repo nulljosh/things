@@ -3,7 +3,7 @@
 
 Icons are sized by visual area, not by box: a tall phone and a wide keyboard get the same amount of ink, so no
 object looks smaller than its neighbours. Counts in the title, hero and facts come from the list itself."""
-import json, os, struct, html
+import json, os, struct, html, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AREA, MAX_W, MAX_H = 104 * 76, 150, 112   # css px
@@ -49,8 +49,8 @@ def main():
     books = sum(len(s['items']) for s in data if s['shelf'] == 'Books')
     brands = len({it['by'] for s in data if s['shelf'] != 'Books' for it in s['items'] if it.get('by')})
     # the objects that float around the headline: (icon, x%, y%, depth 1-3, size px, tilt deg)
-    sky = [('mac-mini-m4', 8, 16, 2, 118, -6), ('acoustic-guitar', 88, 26, 3, 150, 8), ('yeti', 18, 66, 3, 108, 4),
-           ('apple-watch-ultra', 87, 62, 2, 96, -8), ('992', 4, 44, 1, 92, 10), ('classic-pencils', 93, 40, 1, 78, -14),
+    sky = [('mac-mini-m4', 8, 11, 2, 118, -6), ('acoustic-guitar', 88, 22, 3, 150, 8), ('yeti', 18, 66, 3, 108, 4),
+           ('apple-watch-ultra', 87, 62, 2, 96, -8), ('992', 4, 44, 1, 92, 10), ('classic-pencils', 95, 47, 1, 78, -14),
            ('yankees-cap', 29, 12, 1, 74, 6), ('studio3', 70, 84, 1, 84, 12), ('notebook', 30, 86, 2, 80, -10),
            ('pinocchio-puppet', 68, 10, 1, 78, -4), ('tortoise-shell-rounds', 50, 92, 1, 84, 0), ('air96-v2', 92, 82, 2, 120, -6)]
     sky_html = '\n'.join(f'<img class="float d{d}{" mid" if 20 < y < 80 else ""}" src="images/icons/{n}.webp" alt="" style="--x:{x}%;--y:{y}%;--w:{w}px;--r:{r}deg;--dl:-{i * 1.7 % 6:.1f}s">'
@@ -59,7 +59,9 @@ def main():
     shelves = '\n'.join(shelf(i + 1, s) for i, s in enumerate(data))
     page = open(os.path.join(ROOT, 'tools', 'page.html')).read()
     for k, v in {'TOTAL': str(total), 'SHELVES': str(len(data)), 'BOOKS': str(books), 'BRANDS': str(brands),
-                 'NAV': nav, 'SKY': sky_html, 'LIST': shelves}.items():
+                 'NAV': nav, 'SKY': sky_html, 'LIST': shelves,
+                 'VERSION': open(os.path.join(ROOT, 'VERSION')).read().strip(),
+                 'UPDATED': datetime.date.today().strftime('%-d %b %Y')}.items():
         page = page.replace('{{' + k + '}}', v)
     open(os.path.join(ROOT, 'index.html'), 'w').write(page)
     print(f'index.html: {total} things on {len(data)} shelves')
