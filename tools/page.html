@@ -52,6 +52,9 @@ a:focus-visible,button:focus-visible{outline:3px solid color-mix(in srgb,var(--f
 .float{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:auto;
   transform:translate(-50%,-50%) translate(calc(var(--mx,0) * var(--k) * 1px),calc((var(--my,0) * var(--k) - var(--sy,0) * var(--k) * .06) * 1px)) rotate(var(--r));
   filter:drop-shadow(0 18px 18px rgba(16,18,24,.14));will-change:transform}
+.float{animation:bob var(--t,7s) ease-in-out var(--dl,0s) infinite alternate}
+@keyframes bob{from{translate:0 calc(var(--a,10px) * -.5);rotate:-1.2deg}to{translate:0 calc(var(--a,10px) * .5);rotate:1.2deg}}
+.float.d1{--a:6px;--t:9s}.float.d2{--a:10px;--t:7.2s}.float.d3{--a:14px;--t:6s}
 .float.d1{--k:6;opacity:.5;filter:blur(1.2px) drop-shadow(0 10px 10px rgba(16,18,24,.1))}
 .float.d2{--k:14;opacity:.85}
 .float.d3{--k:26}
@@ -116,7 +119,7 @@ main{max-width:1180px;margin:0 auto;padding:40px 24px 24px}
   .books .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.books .cover{width:76px;height:115px}
   .foot{grid-template-columns:1fr;padding:40px 24px 24px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.float{transform:translate(-50%,-50%) rotate(var(--r))}*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.float{transform:translate(-50%,-50%) rotate(var(--r));animation:none}*{transition:none!important}}
 </style>
 </head>
 <body>

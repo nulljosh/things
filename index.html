@@ -52,6 +52,9 @@ a:focus-visible,button:focus-visible{outline:3px solid color-mix(in srgb,var(--f
 .float{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:auto;
   transform:translate(-50%,-50%) translate(calc(var(--mx,0) * var(--k) * 1px),calc((var(--my,0) * var(--k) - var(--sy,0) * var(--k) * .06) * 1px)) rotate(var(--r));
   filter:drop-shadow(0 18px 18px rgba(16,18,24,.14));will-change:transform}
+.float{animation:bob var(--t,7s) ease-in-out var(--dl,0s) infinite alternate}
+@keyframes bob{from{translate:0 calc(var(--a,10px) * -.5);rotate:-1.2deg}to{translate:0 calc(var(--a,10px) * .5);rotate:1.2deg}}
+.float.d1{--a:6px;--t:9s}.float.d2{--a:10px;--t:7.2s}.float.d3{--a:14px;--t:6s}
 .float.d1{--k:6;opacity:.5;filter:blur(1.2px) drop-shadow(0 10px 10px rgba(16,18,24,.1))}
 .float.d2{--k:14;opacity:.85}
 .float.d3{--k:26}
@@ -116,7 +119,7 @@ main{max-width:1180px;margin:0 auto;padding:40px 24px 24px}
   .books .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.books .cover{width:76px;height:115px}
   .foot{grid-template-columns:1fr;padding:40px 24px 24px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.float{transform:translate(-50%,-50%) rotate(var(--r))}*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.float{transform:translate(-50%,-50%) rotate(var(--r));animation:none}*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -129,18 +132,18 @@ main{max-width:1180px;margin:0 auto;padding:40px 24px 24px}
 
 <section class="hero" id="top">
   <div class="sky" id="sky" aria-hidden="true">
-<img class="float d2" src="images/icons/mac-mini-m4.webp" alt="" style="--x:8%;--y:16%;--w:118px;--r:-6deg">
-<img class="float d3 mid" src="images/icons/acoustic-guitar.webp" alt="" style="--x:88%;--y:26%;--w:150px;--r:8deg">
-<img class="float d3 mid" src="images/icons/yeti.webp" alt="" style="--x:18%;--y:66%;--w:108px;--r:4deg">
-<img class="float d2 mid" src="images/icons/apple-watch-ultra.webp" alt="" style="--x:87%;--y:62%;--w:96px;--r:-8deg">
-<img class="float d1 mid" src="images/icons/992.webp" alt="" style="--x:4%;--y:44%;--w:92px;--r:10deg">
-<img class="float d1 mid" src="images/icons/classic-pencils.webp" alt="" style="--x:93%;--y:40%;--w:78px;--r:-14deg">
-<img class="float d1" src="images/icons/yankees-cap.webp" alt="" style="--x:29%;--y:12%;--w:74px;--r:6deg">
-<img class="float d1" src="images/icons/studio3.webp" alt="" style="--x:70%;--y:84%;--w:84px;--r:12deg">
-<img class="float d2" src="images/icons/notebook.webp" alt="" style="--x:30%;--y:86%;--w:80px;--r:-10deg">
-<img class="float d1" src="images/icons/pinocchio-puppet.webp" alt="" style="--x:68%;--y:10%;--w:78px;--r:-4deg">
-<img class="float d1" src="images/icons/tortoise-shell-rounds.webp" alt="" style="--x:50%;--y:92%;--w:84px;--r:0deg">
-<img class="float d2" src="images/icons/air96-v2.webp" alt="" style="--x:92%;--y:82%;--w:120px;--r:-6deg">
+<img class="float d2" src="images/icons/mac-mini-m4.webp" alt="" style="--x:8%;--y:16%;--w:118px;--r:-6deg;--dl:-0.0s">
+<img class="float d3 mid" src="images/icons/acoustic-guitar.webp" alt="" style="--x:88%;--y:26%;--w:150px;--r:8deg;--dl:-1.7s">
+<img class="float d3 mid" src="images/icons/yeti.webp" alt="" style="--x:18%;--y:66%;--w:108px;--r:4deg;--dl:-3.4s">
+<img class="float d2 mid" src="images/icons/apple-watch-ultra.webp" alt="" style="--x:87%;--y:62%;--w:96px;--r:-8deg;--dl:-5.1s">
+<img class="float d1 mid" src="images/icons/992.webp" alt="" style="--x:4%;--y:44%;--w:92px;--r:10deg;--dl:-0.8s">
+<img class="float d1 mid" src="images/icons/classic-pencils.webp" alt="" style="--x:93%;--y:40%;--w:78px;--r:-14deg;--dl:-2.5s">
+<img class="float d1" src="images/icons/yankees-cap.webp" alt="" style="--x:29%;--y:12%;--w:74px;--r:6deg;--dl:-4.2s">
+<img class="float d1" src="images/icons/studio3.webp" alt="" style="--x:70%;--y:84%;--w:84px;--r:12deg;--dl:-5.9s">
+<img class="float d2" src="images/icons/notebook.webp" alt="" style="--x:30%;--y:86%;--w:80px;--r:-10deg;--dl:-1.6s">
+<img class="float d1" src="images/icons/pinocchio-puppet.webp" alt="" style="--x:68%;--y:10%;--w:78px;--r:-4deg;--dl:-3.3s">
+<img class="float d1" src="images/icons/tortoise-shell-rounds.webp" alt="" style="--x:50%;--y:92%;--w:84px;--r:0deg;--dl:-5.0s">
+<img class="float d2" src="images/icons/air96-v2.webp" alt="" style="--x:92%;--y:82%;--w:120px;--r:-6deg;--dl:-0.7s">
   </div>
   <div class="hero-copy">
     <p class="label">Things, by Joshua Trommel</p>

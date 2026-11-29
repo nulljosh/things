@@ -53,8 +53,8 @@ def main():
            ('apple-watch-ultra', 87, 62, 2, 96, -8), ('992', 4, 44, 1, 92, 10), ('classic-pencils', 93, 40, 1, 78, -14),
            ('yankees-cap', 29, 12, 1, 74, 6), ('studio3', 70, 84, 1, 84, 12), ('notebook', 30, 86, 2, 80, -10),
            ('pinocchio-puppet', 68, 10, 1, 78, -4), ('tortoise-shell-rounds', 50, 92, 1, 84, 0), ('air96-v2', 92, 82, 2, 120, -6)]
-    sky_html = '\n'.join(f'<img class="float d{d}{" mid" if 20 < y < 80 else ""}" src="images/icons/{n}.webp" alt="" style="--x:{x}%;--y:{y}%;--w:{w}px;--r:{r}deg">'
-                         for n, x, y, d, w, r in sky)
+    sky_html = '\n'.join(f'<img class="float d{d}{" mid" if 20 < y < 80 else ""}" src="images/icons/{n}.webp" alt="" style="--x:{x}%;--y:{y}%;--w:{w}px;--r:{r}deg;--dl:-{i * 1.7 % 6:.1f}s">'
+                         for i, (n, x, y, d, w, r) in enumerate(sky))
     nav = ''.join(f'<a href="#{slug(s["shelf"])}">{e(s["shelf"])}</a>' for s in data)
     shelves = '\n'.join(shelf(i + 1, s) for i, s in enumerate(data))
     page = open(os.path.join(ROOT, 'tools', 'page.html')).read()
