@@ -1,63 +1,279 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Built by tools/build.py from tools/page.html and things.json. Edit those, not index.html. -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="only light">
-<title>Things, by Joshua Trommel</title>
-<meta name="description" content="Everything I use. 55 things, one list.">
+<title>Things. Everything Joshua Trommel uses.</title>
+<meta name="description" content="Everything I use. 55 things on 6 shelves, nothing more.">
 <link rel="icon" type="image/svg+xml" href="pwa/favicon.svg">
 <link rel="canonical" href="https://things.jaybulb.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://things.jaybulb.com/">
-<meta property="og:title" content="Things, by Joshua Trommel">
-<meta property="og:description" content="Everything I use. 55 things, one list.">
+<meta property="og:title" content="Things. Everything Joshua Trommel uses.">
+<meta property="og:description" content="Everything I use. 55 things on 6 shelves, nothing more.">
 <meta property="og:image" content="https://things.jaybulb.com/pwa/og-image.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffca30">
+<meta name="theme-color" content="#ffffff">
 <link rel="stylesheet" href="brand/tokens.css?v=20261020">
 <style>
+:root{--bg:#fff;--fg:#0b0b0c;--sub:#5d6168;--line:#e5e7eb;--tile:#f3f4f6;--tile-2:#eceef1;--dark:#101113;--dark-sub:#9aa0a8;--dark-line:#26282c;
+  --accent:var(--bulb);--r:28px;--ease:cubic-bezier(.2,.7,.2,1)}
 *,*::before,*::after{box-sizing:border-box}
-body{margin:0;font-family:var(--font);background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;line-height:1.5}
-::selection{background:var(--bulb);color:var(--ink)}
-a{color:var(--ink)}
-.sidebar{position:fixed;inset:0 auto 0 0;width:250px;padding:0 25px;background:var(--bulb);display:flex;flex-direction:column}
-.sidebar h1{margin:20px 0 30px;text-align:center;font-weight:400;font-size:2em}
-.sidebar h1 a{text-decoration:none}
-.logo{height:40px;position:relative;top:8px;margin-right:8px}
-.sidebar h2{font-weight:400;font-size:1.3em;margin:0 0 1em}
-.sidebar nav{margin-top:auto;padding-bottom:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.sidebar nav a{text-decoration:none;letter-spacing:-.5px}
-.content{margin-left:250px;min-width:0;overflow-wrap:anywhere}
-.section{padding:20px 40px 35px;margin-bottom:35px;border-bottom:2px solid var(--bulb);max-width:860px}
-.section h2{font-size:1.25em;font-weight:400;margin:20px 0}
-a:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 16px}
-li{text-align:center}
-li svg{width:80px;height:80px;display:block;margin:0 auto 10px}
-li svg.cover{width:54px}
-li img{height:80px;max-width:110px;object-fit:contain;display:block;margin:0 auto 10px}
-li b{display:block;font-weight:600;font-size:.95rem}
-li span{display:block;font-size:.8rem;color:var(--ink-3)}
-.foot{margin:0;padding:0 40px 40px;max-width:860px;color:var(--ink-3);font-size:.8rem}
-@media(max-width:760px){.sidebar{position:static;width:auto;padding:0 20px 14px;overflow-wrap:anywhere}.sidebar nav{margin-top:8px;padding-bottom:0}.sidebar h1{margin:14px 0}.content{margin-left:0}.section{padding:20px}.foot{padding:0 20px 32px}ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{margin:0;font-family:var(--font);background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;line-height:1.5}
+::selection{background:var(--bulb);color:var(--fg)}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid color-mix(in srgb,var(--fg) 40%,transparent);outline-offset:3px;border-radius:999px}
+.skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:var(--fg);color:#fff;padding:8px 14px;border-radius:999px}
+
+/* nav: one floating pill */
+.nav{position:fixed;z-index:5;top:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:6px 6px 6px 16px;
+  background:color-mix(in srgb,#fff 78%,transparent);-webkit-backdrop-filter:saturate(1.6) blur(18px);backdrop-filter:saturate(1.6) blur(18px);
+  border:1px solid color-mix(in srgb,var(--fg) 8%,transparent);border-radius:999px;box-shadow:0 8px 30px -12px rgba(16,18,24,.25);max-width:calc(100% - 24px)}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:-.01em;text-decoration:none;margin-right:8px}
+.brand img{width:18px;height:26px}
+.nav nav{display:flex}
+.nav nav a{text-decoration:none;font-size:14px;color:var(--sub);padding:8px 10px;border-radius:999px;white-space:nowrap;transition:color .2s,background-color .2s}
+.nav nav a:hover{color:var(--fg);background:var(--tile)}
+.pill{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:var(--fg);color:#fff;text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+
+/* hero: a card of sky with the things themselves drifting at three depths */
+.hero{position:relative;isolation:isolate;overflow:hidden;margin:10px;border-radius:var(--r);min-height:min(860px,calc(100svh - 20px));
+  display:flex;align-items:center;justify-content:center;text-align:center;padding:120px 24px 96px;
+  background:radial-gradient(ellipse 50% 42% at 50% 46%,#fff 30%,transparent 100%),
+             radial-gradient(ellipse 36% 30% at 50% 8%,color-mix(in srgb,var(--bulb) 30%,transparent),transparent 70%),
+             linear-gradient(#eef1f5,#f7f8fa 60%,#eceff3)}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
+  background-image:radial-gradient(color-mix(in srgb,var(--fg) 9%,transparent) 1px,transparent 1.4px);background-size:18px 18px;
+  -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,transparent 35%,#000 100%);mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,transparent 35%,#000 100%)}
+.sky{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.float{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:auto;
+  transform:translate(-50%,-50%) translate(calc(var(--mx,0) * var(--k) * 1px),calc((var(--my,0) * var(--k) - var(--sy,0) * var(--k) * .06) * 1px)) rotate(var(--r));
+  filter:drop-shadow(0 18px 18px rgba(16,18,24,.14));will-change:transform}
+.float.d1{--k:6;opacity:.5;filter:blur(1.2px) drop-shadow(0 10px 10px rgba(16,18,24,.1))}
+.float.d2{--k:14;opacity:.85}
+.float.d3{--k:26}
+.float img{display:block;width:100%}
+.hero-copy{position:relative;max-width:900px}
+.label{margin:0 0 18px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
+h1{margin:0;font-size:clamp(46px,8vw,104px);line-height:.98;letter-spacing:-.045em;font-weight:800}
+h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--bulb) 62%,var(--bulb) 92%,transparent 92%);padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.lead{margin:24px auto 0;max-width:34em;font-size:clamp(17px,1.6vw,20px);color:var(--sub)}
+.cta{margin-top:32px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:999px;font-size:16px;font-weight:600;text-decoration:none;transition:transform .2s var(--ease),background-color .2s}
+.btn:hover{transform:translateY(-1px)}
+.btn.solid{background:var(--fg);color:#fff}
+.btn.ghost{background:color-mix(in srgb,#fff 70%,transparent);border:1px solid var(--line)}
+
+/* facts band */
+.facts{margin:0 10px;border-radius:var(--r);background:var(--dark);color:#fff;display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{padding:36px 32px;border-right:1px solid var(--dark-line)}
+.fact:last-child{border-right:0}
+.fact b{display:block;font-size:clamp(40px,4.4vw,64px);line-height:1;font-weight:800;letter-spacing:-.04em;color:var(--bulb)}
+.fact span{display:block;margin-top:10px;color:var(--dark-sub);font-size:15px}
+
+/* shelves */
+main{max-width:1180px;margin:0 auto;padding:40px 24px 24px}
+.shelf{padding:56px 0 24px}
+.shelf-head{display:flex;align-items:baseline;gap:16px;padding-bottom:20px;margin-bottom:28px;border-bottom:1px solid var(--line)}
+.shelf-head h2{margin:0;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.035em;line-height:1.1;font-weight:800}
+.num{font:600 13px/1 ui-monospace,"SF Mono",Menlo,monospace;color:var(--sub);background:var(--tile);border-radius:999px;padding:6px 10px;align-self:center}
+.count{margin-left:auto;color:var(--sub);font-size:15px}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:28px 16px}
+.grid li{min-width:0}
+.tile{height:176px;border-radius:22px;background:linear-gradient(160deg,#f7f8fa,var(--tile-2));display:flex;align-items:center;justify-content:center;overflow:hidden;
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--fg) 4%,transparent)}
+.tile img{max-width:82%;height:auto;transition:transform .35s var(--ease);filter:drop-shadow(0 10px 12px rgba(16,18,24,.1))}
+.grid li:hover .tile img{transform:translateY(-5px) scale(1.04)}
+.grid b{display:block;margin-top:12px;font-size:16px;font-weight:650;letter-spacing:-.01em;line-height:1.3}
+.grid span{display:block;font-size:14px;color:var(--sub)}
+
+/* books stand on ledges: the ledge is each cell's floor, so a row reads as one shelf */
+.books .grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:36px 0}
+.books li{padding:0}
+.books .cover{display:block;width:90px;height:136px;object-fit:cover;margin:0 auto;border-radius:2px 4px 4px 2px;
+  box-shadow:inset 4px 0 0 rgba(255,255,255,.18),0 1px 0 rgba(0,0,0,.25),6px 10px 18px -6px rgba(16,18,24,.35);transition:transform .35s var(--ease);position:relative}
+.books li:hover .cover{transform:translateY(-6px) rotate(-2deg)}
+.books li>span{padding:0 10px}
+.books li>b{margin-top:0;padding:14px 10px 0;border-top:8px solid #e1e4e8;box-shadow:inset 0 1px 0 #f4f5f7}
+
+/* footer */
+.foot{margin:48px 10px 10px;border-radius:var(--r);background:var(--bulb);padding:56px 40px 32px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
+.foot h2{margin:0;font-size:clamp(32px,4vw,56px);line-height:1;letter-spacing:-.04em;font-weight:800}
+.foot p{margin:12px 0 0;max-width:32em}
+.foot nav{display:flex;gap:8px;flex-wrap:wrap}
+.foot nav a{display:inline-flex;align-items:center;height:44px;padding:0 18px;border-radius:999px;background:var(--fg);color:#fff;text-decoration:none;font-weight:600}
+.foot small{grid-column:1/-1;color:color-mix(in srgb,var(--fg) 70%,transparent);font-size:13px;border-top:1px solid color-mix(in srgb,var(--fg) 14%,transparent);padding-top:20px}
+
+@media (max-width:980px){.nav nav{display:none}.float.d1{display:none}}
+@media (max-width:760px){
+  .facts{grid-template-columns:repeat(2,1fr)}.fact:nth-child(2){border-right:0}.fact:nth-child(-n+2){border-bottom:1px solid var(--dark-line)}.fact{padding:28px 22px}
+  .float{width:calc(var(--w) * .6)}.float.mid{display:none}
+  .hero{padding:120px 18px 150px;min-height:0}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{height:140px}
+  .books .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.books .cover{width:76px;height:115px}
+  .foot{grid-template-columns:1fr;padding:40px 24px 24px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.float{transform:translate(-50%,-50%) rotate(var(--r))}*{transition:none!important}}
 </style>
 </head>
 <body>
-<aside class="sidebar">
-<h1><a href="https://jaybulb.com"><img src="pwa/logo.svg" alt="" class="logo">Jaybulb</a></h1>
-<h2>Everything I use.</h2>
-<h2>55 things. No more than I need.</h2>
-<nav><a href="https://jaybulb.com/#apps">Apps</a><a href="https://github.com/nulljosh">GitHub</a><a href="mailto:info@jaybulb.com">Email</a></nav>
-</aside>
-<main class="content">
-<section class="section"><h2>Computer</h2><ul><li><img src="images/icons/mac-mini-m4.svg" alt="" loading="lazy"><b>Mac mini M4</b><span>Apple</span></li><li><img src="images/icons/iphone-18-pro-max.svg" alt="" loading="lazy"><b>iPhone 18 Pro Max</b><span>Apple</span></li><li><img src="images/icons/va279hg-27-inch.svg" alt="" loading="lazy"><b>VA279HG, 27 inch</b><span>ASUS</span></li><li><img src="images/icons/second-display.svg" alt="" loading="lazy"><b>Second display</b><span>Samsung</span></li><li><img src="images/icons/air96-v2.svg" alt="" loading="lazy"><b>Air96 V2</b><span>NuPhy</span></li><li><img src="images/icons/ergonomic-mouse.svg" alt="" loading="lazy"><b>Ergonomic Mouse</b><span>Incase</span></li><li><img src="images/icons/pi-4.svg" alt="" loading="lazy"><b>Pi 4</b><span>Raspberry Pi</span></li><li><img src="images/icons/apple-watch-ultra.svg" alt="" loading="lazy"><b>Apple Watch Ultra</b><span>Apple</span></li><li><img src="images/icons/spare-keyboard.svg" alt="" loading="lazy"><b>Spare keyboard</b></li><li><img src="images/icons/power-bank.svg" alt="" loading="lazy"><b>Power bank</b><span>Amazon</span></li></ul></section>
-<section class="section"><h2>Sound</h2><ul><li><img src="images/icons/yeti.svg" alt="" loading="lazy"><b>Yeti</b><span>Blue</span></li><li><img src="images/icons/mr3.svg" alt="" loading="lazy"><b>MR3</b><span>Edifier</span></li><li><img src="images/icons/charge-5.svg" alt="" loading="lazy"><b>Charge 5</b><span>JBL</span></li><li><img src="images/icons/studio3.svg" alt="" loading="lazy"><b>Studio3</b><span>Beats</span></li></ul></section>
-<section class="section"><h2>Paper</h2><ul><li><img src="images/icons/notebook.svg" alt="" loading="lazy"><b>Notebook</b><span>Moleskine</span></li><li><img src="images/icons/classic-pencils.svg" alt="" loading="lazy"><b>Classic pencils</b><span>Paper Mate</span></li><li><img src="images/icons/vision-needle.svg" alt="" loading="lazy"><b>Vision Needle</b><span>uni-ball</span></li></ul></section>
-<section class="section"><h2>Wear</h2><ul><li><img src="images/icons/tortoise-shell-rounds.svg" alt="" loading="lazy"><b>Tortoise shell rounds</b><span>Giorgio Armani</span></li><li><img src="images/icons/992.svg" alt="" loading="lazy"><b>992</b><span>New Balance</span></li><li><img src="images/icons/polo-bear-hoodie.svg" alt="" loading="lazy"><b>Polo Bear hoodie</b><span>Polo Ralph Lauren</span></li><li><img src="images/icons/1977-sweater.svg" alt="" loading="lazy"><b>1977 sweater</b><span>Essentials</span></li><li><img src="images/icons/jeans-polo-ralph-lauren.svg" alt="" loading="lazy"><b>Jeans</b><span>Polo Ralph Lauren</span></li><li><img src="images/icons/jeans-levis.svg" alt="" loading="lazy"><b>Jeans</b><span>Levi&#39;s</span></li><li><img src="images/icons/yankees-cap.svg" alt="" loading="lazy"><b>Yankees cap</b><span>&#39;47</span></li><li><img src="images/icons/bag.svg" alt="" loading="lazy"><b>Bag</b><span>Herschel</span></li></ul></section>
-<section class="section"><h2>Books</h2><ul><li><img class="cover" src="images/trading-for-canadians-for-dummies.jpg" alt="" loading="lazy"><b>Trading For Canadians For Dummies</b><span>Michael Griffis</span></li><li><img class="cover" src="images/accounting-for-canadians-for-dummies.jpg" alt="" loading="lazy"><b>Accounting For Canadians For Dummies</b><span>Cecile Laurin</span></li><li><img class="cover" src="images/calculus-for-dummies.jpg" alt="" loading="lazy"><b>Calculus For Dummies</b><span>Mark Ryan</span></li><li><img class="cover" src="images/pre-calculus-for-dummies.jpg" alt="" loading="lazy"><b>Pre-Calculus For Dummies</b><span>Mary Jane Sterling</span></li><li><img class="cover" src="images/the-man-who-solved-the-market.jpg" alt="" loading="lazy"><b>The Man Who Solved the Market</b><span>Gregory Zuckerman</span></li><li><img class="cover" src="images/the-shopify-story.jpg" alt="" loading="lazy"><b>The Shopify Story</b><span>Larry MacDonald</span></li><li><img class="cover" src="images/the-contrarian.jpg" alt="" loading="lazy"><b>The Contrarian</b><span>Max Chafkin</span></li><li><img class="cover" src="images/super-pumped.jpg" alt="" loading="lazy"><b>Super Pumped</b><span>Mike Isaac</span></li><li><img class="cover" src="images/the-undoing-project.jpg" alt="" loading="lazy"><b>The Undoing Project</b><span>Michael Lewis</span></li><li><img class="cover" src="images/boomerang.jpg" alt="" loading="lazy"><b>Boomerang</b><span>Michael Lewis</span></li><li><img class="cover" src="images/flash-boys.jpg" alt="" loading="lazy"><b>Flash Boys</b><span>Michael Lewis</span></li><li><img class="cover" src="images/the-new-new-thing.jpg" alt="" loading="lazy"><b>The New New Thing</b><span>Michael Lewis</span></li><li><img class="cover" src="images/panic.jpg" alt="" loading="lazy"><b>Panic</b><span>Michael Lewis</span></li><li><img class="cover" src="images/after-steve.jpg" alt="" loading="lazy"><b>After Steve</b><span>Tripp Mickle</span></li><li><img class="cover" src="images/fiend.jpg" alt="" loading="lazy"><b>Fiend</b><span>Peter Stenson</span></li><li><img class="cover" src="images/hackers-painters.jpg" alt="" loading="lazy"><b>Hackers &amp; Painters</b><span>Paul Graham</span></li><li><img class="cover" src="images/the-ultimate-hitchhiker-s-guide-to-the-galaxy.jpg" alt="" loading="lazy"><b>The Ultimate Hitchhiker&#x27;s Guide to the Galaxy</b><span>Douglas Adams</span></li><li><img class="cover" src="images/accidentally-wes-anderson.jpg" alt="" loading="lazy"><b>Accidentally Wes Anderson</b><span>Wally Koval</span></li><li><img class="cover" src="images/effective-c.jpg" alt="" loading="lazy"><b>Effective C</b><span>Robert C. Seacord</span></li><li><img class="cover" src="images/writing-a-c-compiler.jpg" alt="" loading="lazy"><b>Writing a C Compiler</b><span>Nora Sandler</span></li><li><img class="cover" src="images/video-game-design-for-dummies.jpg" alt="" loading="lazy"><b>Video Game Design For Dummies</b></li><li><img class="cover" src="images/chatgpt-for-dummies.jpg" alt="" loading="lazy"><b>ChatGPT For Dummies</b><span>Pam Baker</span></li><li><svg class="cover" viewBox="0 0 54 80" aria-hidden="true"><rect width="54" height="80" fill="#000"/><rect y="48" width="54" height="32" fill="#ffca30"/><text x="27" y="30" text-anchor="middle" font-family="-apple-system,Helvetica,Arial,sans-serif" font-size="12" font-weight="700" fill="#fff">Claude</text></svg><b>Claude For Dummies</b><span>Stephanie Diamond</span></li></ul></section>
-<section class="section"><h2>The rest</h2><ul><li><img src="images/icons/massage-gun.svg" alt="" loading="lazy"><b>Massage gun</b></li><li><img src="images/icons/nord-6.svg" alt="" loading="lazy"><b>Nord 6</b><span>SMOK</span></li><li><img src="images/icons/acoustic-guitar.svg" alt="" loading="lazy"><b>Acoustic guitar</b><span>Taylor</span></li><li><img src="images/icons/cruiser-board.svg" alt="" loading="lazy"><b>Cruiser board</b></li><li><img src="images/icons/pinocchio-puppet.svg" alt="" loading="lazy"><b>Pinocchio puppet</b></li><li><img src="images/icons/sunflowers-print.svg" alt="" loading="lazy"><b>Sunflowers print</b><span>Vincent van Gogh</span></li><li><img src="images/icons/bowl-of-oranges-print.svg" alt="" loading="lazy"><b>Bowl of oranges print</b></li></ul></section>
-<p class="foot">&copy; 2026 Joshua Trommel &middot; Made in Langley, BC &middot; Nothing here tracks you.</p>
+<a class="skip" href="#list">Skip to the list</a>
+<header class="nav" aria-label="Site">
+  <a class="brand" href="#top" aria-label="Things, top"><img src="pwa/logo.svg" alt="" width="18" height="26"><span>Things</span></a>
+  <nav aria-label="Shelves"><a href="#computer">Computer</a><a href="#sound">Sound</a><a href="#paper">Paper</a><a href="#wear">Wear</a><a href="#books">Books</a><a href="#the-rest">The rest</a></nav>
+  <a class="pill" href="https://jaybulb.com">Jaybulb</a>
+</header>
+
+<section class="hero" id="top">
+  <div class="sky" id="sky" aria-hidden="true">
+<img class="float d2" src="images/icons/mac-mini-m4.webp" alt="" style="--x:8%;--y:16%;--w:118px;--r:-6deg">
+<img class="float d3 mid" src="images/icons/acoustic-guitar.webp" alt="" style="--x:88%;--y:26%;--w:150px;--r:8deg">
+<img class="float d3 mid" src="images/icons/yeti.webp" alt="" style="--x:18%;--y:66%;--w:108px;--r:4deg">
+<img class="float d2 mid" src="images/icons/apple-watch-ultra.webp" alt="" style="--x:87%;--y:62%;--w:96px;--r:-8deg">
+<img class="float d1 mid" src="images/icons/992.webp" alt="" style="--x:4%;--y:44%;--w:92px;--r:10deg">
+<img class="float d1 mid" src="images/icons/classic-pencils.webp" alt="" style="--x:93%;--y:40%;--w:78px;--r:-14deg">
+<img class="float d1" src="images/icons/yankees-cap.webp" alt="" style="--x:29%;--y:12%;--w:74px;--r:6deg">
+<img class="float d1" src="images/icons/studio3.webp" alt="" style="--x:70%;--y:84%;--w:84px;--r:12deg">
+<img class="float d2" src="images/icons/notebook.webp" alt="" style="--x:30%;--y:86%;--w:80px;--r:-10deg">
+<img class="float d1" src="images/icons/pinocchio-puppet.webp" alt="" style="--x:68%;--y:10%;--w:78px;--r:-4deg">
+<img class="float d1" src="images/icons/tortoise-shell-rounds.webp" alt="" style="--x:50%;--y:92%;--w:84px;--r:0deg">
+<img class="float d2" src="images/icons/air96-v2.webp" alt="" style="--x:92%;--y:82%;--w:120px;--r:-6deg">
+  </div>
+  <div class="hero-copy">
+    <p class="label">Things, by Joshua Trommel</p>
+    <h1>Everything I use.<br><em>Nothing more.</em></h1>
+    <p class="lead">55 things on 6 shelves, from the Mac on my desk to the books by my bed. No affiliate links, nothing for sale.</p>
+    <div class="cta">
+      <a class="btn solid" href="#list">See the shelves</a>
+      <a class="btn ghost" href="https://jaybulb.com/#apps">What I make</a>
+    </div>
+  </div>
+</section>
+
+<section class="facts" aria-label="In numbers">
+  <div class="fact"><b>55</b><span>things, all of them</span></div>
+  <div class="fact"><b>6</b><span>shelves</span></div>
+  <div class="fact"><b>23</b><span>books, mostly Michael Lewis</span></div>
+  <div class="fact"><b>0</b><span>trackers on this page</span></div>
+</section>
+
+<main id="list">
+<section class="shelf" id="computer" aria-labelledby="h-computer">
+<header class="shelf-head"><span class="num">01</span><h2 id="h-computer">Computer</h2><span class="count">10 things</span></header>
+<ul class="grid">
+<li><div class="tile"><img src="images/icons/mac-mini-m4.webp" alt="" width="105" height="75" loading="lazy" decoding="async"></div><b>Mac mini M4</b><span>Apple</span></li>
+<li><div class="tile"><img src="images/icons/iphone-18-pro-max.webp" alt="" width="59" height="112" loading="lazy" decoding="async"></div><b>iPhone 18 Pro Max</b><span>Apple</span></li>
+<li><div class="tile"><img src="images/icons/va279hg-27-inch.webp" alt="" width="91" height="87" loading="lazy" decoding="async"></div><b>VA279HG, 27 inch</b><span>ASUS</span></li>
+<li><div class="tile"><img src="images/icons/second-display.webp" alt="" width="89" height="89" loading="lazy" decoding="async"></div><b>Second display</b><span>Samsung</span></li>
+<li><div class="tile"><img src="images/icons/air96-v2.webp" alt="" width="124" height="64" loading="lazy" decoding="async"></div><b>Air96 V2</b><span>NuPhy</span></li>
+<li><div class="tile"><img src="images/icons/ergonomic-mouse.webp" alt="" width="90" height="88" loading="lazy" decoding="async"></div><b>Ergonomic Mouse</b><span>Incase</span></li>
+<li><div class="tile"><img src="images/icons/pi-4.webp" alt="" width="105" height="75" loading="lazy" decoding="async"></div><b>Pi 4</b><span>Raspberry Pi</span></li>
+<li><div class="tile"><img src="images/icons/apple-watch-ultra.webp" alt="" width="78" height="101" loading="lazy" decoding="async"></div><b>Apple Watch Ultra</b><span>Apple</span></li>
+<li><div class="tile"><img src="images/icons/spare-keyboard.webp" alt="" width="122" height="65" loading="lazy" decoding="async"></div><b>Spare keyboard</b></li>
+<li><div class="tile"><img src="images/icons/power-bank.webp" alt="" width="96" height="82" loading="lazy" decoding="async"></div><b>Power bank</b><span>Amazon</span></li>
+</ul>
+</section>
+<section class="shelf" id="sound" aria-labelledby="h-sound">
+<header class="shelf-head"><span class="num">02</span><h2 id="h-sound">Sound</h2><span class="count">4 things</span></header>
+<ul class="grid">
+<li><div class="tile"><img src="images/icons/yeti.webp" alt="" width="60" height="112" loading="lazy" decoding="async"></div><b>Yeti</b><span>Blue</span></li>
+<li><div class="tile"><img src="images/icons/mr3.webp" alt="" width="93" height="85" loading="lazy" decoding="async"></div><b>MR3</b><span>Edifier</span></li>
+<li><div class="tile"><img src="images/icons/charge-5.webp" alt="" width="113" height="70" loading="lazy" decoding="async"></div><b>Charge 5</b><span>JBL</span></li>
+<li><div class="tile"><img src="images/icons/studio3.webp" alt="" width="80" height="99" loading="lazy" decoding="async"></div><b>Studio3</b><span>Beats</span></li>
+</ul>
+</section>
+<section class="shelf" id="paper" aria-labelledby="h-paper">
+<header class="shelf-head"><span class="num">03</span><h2 id="h-paper">Paper</h2><span class="count">3 things</span></header>
+<ul class="grid">
+<li><div class="tile"><img src="images/icons/notebook.webp" alt="" width="87" height="91" loading="lazy" decoding="async"></div><b>Notebook</b><span>Moleskine</span></li>
+<li><div class="tile"><img src="images/icons/classic-pencils.webp" alt="" width="85" height="93" loading="lazy" decoding="async"></div><b>Classic pencils</b><span>Paper Mate</span></li>
+<li><div class="tile"><img src="images/icons/vision-needle.webp" alt="" width="94" height="84" loading="lazy" decoding="async"></div><b>Vision Needle</b><span>uni-ball</span></li>
+</ul>
+</section>
+<section class="shelf" id="wear" aria-labelledby="h-wear">
+<header class="shelf-head"><span class="num">04</span><h2 id="h-wear">Wear</h2><span class="count">8 things</span></header>
+<ul class="grid">
+<li><div class="tile"><img src="images/icons/tortoise-shell-rounds.webp" alt="" width="130" height="61" loading="lazy" decoding="async"></div><b>Tortoise shell rounds</b><span>Giorgio Armani</span></li>
+<li><div class="tile"><img src="images/icons/992.webp" alt="" width="106" height="75" loading="lazy" decoding="async"></div><b>992</b><span>New Balance</span></li>
+<li><div class="tile"><img src="images/icons/polo-bear-hoodie.webp" alt="" width="79" height="101" loading="lazy" decoding="async"></div><b>Polo Bear hoodie</b><span>Polo Ralph Lauren</span></li>
+<li><div class="tile"><img src="images/icons/1977-sweater.webp" alt="" width="86" height="92" loading="lazy" decoding="async"></div><b>1977 sweater</b><span>Essentials</span></li>
+<li><div class="tile"><img src="images/icons/jeans-polo-ralph-lauren.webp" alt="" width="86" height="92" loading="lazy" decoding="async"></div><b>Jeans</b><span>Polo Ralph Lauren</span></li>
+<li><div class="tile"><img src="images/icons/jeans-levis.webp" alt="" width="91" height="87" loading="lazy" decoding="async"></div><b>Jeans</b><span>Levi&#x27;s</span></li>
+<li><div class="tile"><img src="images/icons/yankees-cap.webp" alt="" width="99" height="80" loading="lazy" decoding="async"></div><b>Yankees cap</b><span>&#x27;47</span></li>
+<li><div class="tile"><img src="images/icons/bag.webp" alt="" width="80" height="99" loading="lazy" decoding="async"></div><b>Bag</b><span>Herschel</span></li>
+</ul>
+</section>
+<section class="shelf books" id="books" aria-labelledby="h-books">
+<header class="shelf-head"><span class="num">05</span><h2 id="h-books">Books</h2><span class="count">23 things</span></header>
+<ul class="grid">
+<li><img class="cover" src="images/trading-for-canadians-for-dummies.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>Trading For Canadians For Dummies</b><span>Michael Griffis</span></li>
+<li><img class="cover" src="images/accounting-for-canadians-for-dummies.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>Accounting For Canadians For Dummies</b><span>Cecile Laurin</span></li>
+<li><img class="cover" src="images/calculus-for-dummies.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>Calculus For Dummies</b><span>Mark Ryan</span></li>
+<li><img class="cover" src="images/pre-calculus-for-dummies.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>Pre-Calculus For Dummies</b><span>Mary Jane Sterling</span></li>
+<li><img class="cover" src="images/the-man-who-solved-the-market.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>The Man Who Solved the Market</b><span>Gregory Zuckerman</span></li>
+<li><img class="cover" src="images/the-shopify-story.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>The Shopify Story</b><span>Larry MacDonald</span></li>
+<li><img class="cover" src="images/the-contrarian.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>The Contrarian</b><span>Max Chafkin</span></li>
+<li><img class="cover" src="images/super-pumped.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>Super Pumped</b><span>Mike Isaac</span></li>
+<li><img class="cover" src="images/the-undoing-project.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>The Undoing Project</b><span>Michael Lewis</span></li>
+<li><img class="cover" src="images/boomerang.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>Boomerang</b><span>Michael Lewis</span></li>
+<li><img class="cover" src="images/flash-boys.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>Flash Boys</b><span>Michael Lewis</span></li>
+<li><img class="cover" src="images/the-new-new-thing.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>The New New Thing</b><span>Michael Lewis</span></li>
+<li><img class="cover" src="images/panic.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>Panic</b><span>Michael Lewis</span></li>
+<li><img class="cover" src="images/after-steve.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>After Steve</b><span>Tripp Mickle</span></li>
+<li><img class="cover" src="images/fiend.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>Fiend</b><span>Peter Stenson</span></li>
+<li><img class="cover" src="images/hackers-painters.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>Hackers &amp; Painters</b><span>Paul Graham</span></li>
+<li><img class="cover" src="images/the-ultimate-hitchhiker-s-guide-to-the-galaxy.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>The Ultimate Hitchhiker&#x27;s Guide to the Galaxy</b><span>Douglas Adams</span></li>
+<li><img class="cover" src="images/accidentally-wes-anderson.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>Accidentally Wes Anderson</b><span>Wally Koval</span></li>
+<li><img class="cover" src="images/effective-c.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>Effective C</b><span>Robert C. Seacord</span></li>
+<li><img class="cover" src="images/writing-a-c-compiler.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>Writing a C Compiler</b><span>Nora Sandler</span></li>
+<li><img class="cover" src="images/video-game-design-for-dummies.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>Video Game Design For Dummies</b></li>
+<li><img class="cover" src="images/chatgpt-for-dummies.jpg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>ChatGPT For Dummies</b><span>Pam Baker</span></li>
+<li><img class="cover" src="images/claude-for-dummies.svg" alt="" width="90" height="136" loading="lazy" decoding="async"><b>Claude For Dummies</b><span>Stephanie Diamond</span></li>
+</ul>
+</section>
+<section class="shelf" id="the-rest" aria-labelledby="h-the-rest">
+<header class="shelf-head"><span class="num">06</span><h2 id="h-the-rest">The rest</h2><span class="count">7 things</span></header>
+<ul class="grid">
+<li><div class="tile"><img src="images/icons/massage-gun.webp" alt="" width="89" height="89" loading="lazy" decoding="async"></div><b>Massage gun</b></li>
+<li><div class="tile"><img src="images/icons/nord-6.webp" alt="" width="52" height="112" loading="lazy" decoding="async"></div><b>Nord 6</b><span>SMOK</span></li>
+<li><div class="tile"><img src="images/icons/acoustic-guitar.webp" alt="" width="54" height="112" loading="lazy" decoding="async"></div><b>Acoustic guitar</b><span>Taylor</span></li>
+<li><div class="tile"><img src="images/icons/cruiser-board.webp" alt="" width="96" height="82" loading="lazy" decoding="async"></div><b>Cruiser board</b></li>
+<li><div class="tile"><img src="images/icons/pinocchio-puppet.webp" alt="" width="65" height="112" loading="lazy" decoding="async"></div><b>Pinocchio puppet</b></li>
+<li><div class="tile"><img src="images/icons/sunflowers-print.webp" alt="" width="78" height="101" loading="lazy" decoding="async"></div><b>Sunflowers print</b><span>Vincent van Gogh</span></li>
+<li><div class="tile"><img src="images/icons/bowl-of-oranges-print.webp" alt="" width="77" height="103" loading="lazy" decoding="async"></div><b>Bowl of oranges print</b></li>
+</ul>
+</section>
 </main>
+
+<footer class="foot">
+  <div>
+    <h2>Bright ideas,<br>written down.</h2>
+    <p>Things is a page from Jaybulb, one person in Langley, BC making small software that costs 99 cents or nothing.</p>
+  </div>
+  <nav aria-label="Elsewhere"><a href="https://jaybulb.com/#apps">Apps</a><a href="https://github.com/nulljosh/things">GitHub</a><a href="mailto:info@jaybulb.com">Email</a></nav>
+  <small>&copy; 2026 Joshua Trommel &middot; Made in Langley, BC &middot; Nothing here tracks you.</small>
+</footer>
+
+<script>
+// The floating things lean away from the pointer and drift up as you scroll, each depth at its own rate.
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const sky = document.getElementById('sky'), hero = sky.parentElement;
+  let mx = 0, my = 0, tx = 0, ty = 0, raf = 0;
+  const tick = () => {
+    tx += (mx - tx) * .08; ty += (my - ty) * .08;
+    sky.style.setProperty('--mx', tx.toFixed(3)); sky.style.setProperty('--my', ty.toFixed(3));
+    sky.style.setProperty('--sy', Math.min(scrollY, innerHeight).toFixed(0));
+    raf = Math.abs(mx - tx) + Math.abs(my - ty) > .002 ? requestAnimationFrame(tick) : 0;
+  };
+  const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
+  hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); mx = -((e.clientX - r.left) / r.width - .5); my = -((e.clientY - r.top) / r.height - .5); go(); });
+  hero.addEventListener('pointerleave', () => { mx = my = 0; go(); });
+  addEventListener('scroll', () => { sky.style.setProperty('--sy', Math.min(scrollY, innerHeight).toFixed(0)); }, { passive: true });
+})();
+</script>
 </body>
 </html>
