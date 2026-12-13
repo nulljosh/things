@@ -137,6 +137,10 @@
     "img": "images/icons/yankees-cap.webp"
    },
    {
+    "name": "Dodgers cap",
+    "img": "images/icons/dodgers-cap.webp"
+   },
+   {
     "name": "Bag",
     "by": "Herschel",
     "img": "images/icons/bag.webp"

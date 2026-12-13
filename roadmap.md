@@ -16,8 +16,8 @@ Then the `apple` checks over every screen (8pt grid, radii, type scale, 48pt con
 | 1.7 | Apple polish (8pt grid, one radius, #1d1d1f/#f5f5f7, 4pt focus), Goodreads sync, longboard | | S | done 1.7.0 |
 
 ## Ingested 2026-12-13
-- [ ] (Note "Things") The Polo bear hoodie is grey.
-- [ ] (Note "Things") Add the Dodgers hat.
-- [ ] (Note "Things") The Polo pants are a lighter blue.
-- [ ] (Note "Things") The Herschel backpack is green.
-- [ ] (Note "Things") The footer needs glyphs or icons to give it some style.
+- [x] (Note "Things") The Polo bear hoodie is grey.
+- [x] (Note "Things") Add the Dodgers hat.
+- [x] (Note "Things") The Polo pants are a lighter blue.
+- [x] (Note "Things") The Herschel backpack is green.
+- [x] (Note "Things") The footer needs glyphs or icons to give it some style.

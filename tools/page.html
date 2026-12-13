@@ -133,7 +133,8 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
 .foot h2{margin:0;font-size:clamp(32px,4vw,56px);line-height:1.04;letter-spacing:-.035em;font-weight:700}
 .foot p{margin:12px 0 0;max-width:32em}
 .foot nav{display:flex;gap:8px;flex-wrap:wrap}
-.foot nav a{display:inline-flex;align-items:center;height:48px;padding:0 20px;border-radius:999px;background:#1d1d1f;color:#fff;text-decoration:none;font-size:17px;font-weight:500;letter-spacing:-.022em}
+.foot svg{width:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.foot nav a{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:999px;background:#1d1d1f;color:#fff;text-decoration:none;font-size:17px;font-weight:500;letter-spacing:-.022em}
 .foot small{grid-column:1/-1;color:color-mix(in srgb,var(--fg) 70%,transparent);font-size:13px;border-top:1px solid color-mix(in srgb,var(--fg) 14%,transparent);padding-top:24px}
 
 @media (max-width:980px){.float.d1{display:none}
@@ -191,7 +192,7 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
     <h2>Bright ideas,<br>written down.</h2>
     <p>Things is a page from Jaybulb, one person in Langley, BC making small software that costs 99 cents or nothing.</p>
   </div>
-  <nav aria-label="Elsewhere"><a href="https://jaybulb.com/#apps">Apps</a><a href="https://github.com/nulljosh/things">GitHub</a><a href="mailto:info@jaybulb.com">Email</a></nav>
+  <nav aria-label="Elsewhere"><a href="https://jaybulb.com/#apps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Apps</a><a href="https://github.com/nulljosh/things"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>GitHub</a><a href="mailto:info@jaybulb.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM4 7l8 6 8-6"/></svg>Email</a></nav>
   <small>&copy; 2026 Joshua Trommel &middot; Made in Langley, BC &middot; Nothing here tracks you. &middot; Updated {{UPDATED}} &middot; v{{VERSION}}</small>
 </footer>
 
