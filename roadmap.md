@@ -16,3 +16,10 @@ Then the `apple` checks over every screen (8pt grid, radii, type scale, 48pt con
 | 1.7 | Apple polish (8pt grid, one radius, #1d1d1f/#f5f5f7, 4pt focus), Goodreads sync, longboard | | S | done 1.7.0 |
 
 ## Ingested 2026-12-13
+
+## Ingested 2026-12-14
+- [ ] (Note "Portfolio", Things) Remove "0 trackers on this page"
+- [ ] (Things) Dodgers hat needs better generation
+- [ ] (Things) Herschel bag needs logo
+- [ ] (Things) "Books currently are mostly read": the books shown are mostly ones already read. Q: mark them read, or swap in current ones?
+- [ ] (Things) Taylor acoustic is darker mahogany
