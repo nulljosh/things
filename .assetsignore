@@ -5,3 +5,5 @@ README.md
 CLAUDE.md
 LICENSE
 .assetsignore
+.wrangler
+.gitignore
