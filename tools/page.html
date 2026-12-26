@@ -61,8 +61,9 @@ a:focus-visible,button:focus-visible{outline:4px solid color-mix(in srgb,var(--f
   --rule:color-mix(in srgb,var(--fg) 14%,transparent) 1px,transparent 1px;background:linear-gradient(var(--rule)) 50% 50%/48px 48px,linear-gradient(90deg,var(--rule)) 50% 50%/48px 48px;
   -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,transparent 35%,#000 100%);mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,transparent 35%,#000 100%)}
 .sky{position:absolute;inset:0;z-index:-1;pointer-events:none}
-.float{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:auto;
-  transform:translate(-50%,-50%) translate(calc(var(--mx,0) * var(--k) * 1px),calc((var(--my,0) * var(--k) - var(--sy,0) * var(--k) * .06) * 1px)) rotate(var(--r));
+/* centred by its own numbers, not by -50%: Safari freezes a percentage at the size the picture had before it loaded */
+.float{--fw:var(--w);position:absolute;left:var(--x);top:var(--y);width:var(--fw);height:auto;
+  transform:translate(calc(var(--fw) * -.5),calc(var(--fw) * var(--ar) * -.5)) translate(calc(var(--mx,0) * var(--k) * 1px),calc((var(--my,0) * var(--k) - var(--sy,0) * var(--k) * .06) * 1px)) rotate(var(--r));
   filter:drop-shadow(var(--rim)) drop-shadow(0 18px 18px rgba(16,18,24,.14));will-change:transform}
 .sky.rest .float{animation-play-state:paused}
 .float{animation:bob var(--t,7s) ease-in-out var(--dl,0s) infinite alternate}
@@ -71,7 +72,6 @@ a:focus-visible,button:focus-visible{outline:4px solid color-mix(in srgb,var(--f
 .float.d1{--k:6;opacity:.5;filter:blur(1.2px) drop-shadow(var(--rim)) drop-shadow(0 10px 10px rgba(16,18,24,.1))}
 .float.d2{--k:14;opacity:.85}
 .float.d3{--k:26}
-.float img{display:block;width:100%}
 .hero-copy{position:relative;max-width:900px}
 .label,.fact span,.count{font:500 12px/1.5 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.06em;text-transform:uppercase}
 .label{margin:0 0 16px;color:var(--sub)}
@@ -150,21 +150,21 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
 .foot canvas{display:none;position:absolute;left:0;bottom:0;width:100%;height:360px;pointer-events:none}
 .foot.dots{position:relative;overflow:hidden;padding-bottom:376px}.foot.dots canvas{display:block}
 
-@media (max-width:1100px){.float{width:calc(var(--w) * .8)}}
+@media (max-width:1100px){.float{--fw:calc(var(--w) * .8)}}
 @media (hover:none){.find kbd{display:none}}
-@media (max-width:980px){.float{width:calc(var(--w) * .68)}.float.d1{display:none}
+@media (max-width:980px){.float{--fw:calc(var(--w) * .68)}.float.d1{display:none}
   .nav nav{overflow-x:auto;scrollbar-width:none;max-width:calc(100vw - 210px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent);mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent)}
   .nav nav::-webkit-scrollbar{display:none}.brand span{display:none}.brand{width:36px;justify-content:center;margin:0 0 0 -8px}}
 @media (max-width:760px){
   .facts{grid-template-columns:repeat(2,1fr)}.fact:nth-child(2){border-right:0}.fact:nth-child(-n+2){border-bottom:1px solid var(--dark-line)}.fact:last-child{grid-column:1/-1}.fact{padding:24px 20px}
-  .float{display:none}.float.ph{display:block;left:var(--px);top:var(--py);width:var(--pw)}
+  .float{display:none}.float.ph{display:block;left:var(--px);top:var(--py);--fw:var(--pw)}
   .hero{padding:216px 20px 168px;min-height:0}h1{font-size:min(46px,11vw)}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{height:140px}
   .books .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stand{height:124px}.books .cover{zoom:.82}
   .foot{grid-template-columns:1fr;padding:32px 24px 24px}.foot canvas{height:300px}.foot.dots{padding-bottom:316px}.foot nav{justify-content:flex-start}
   .brand,.nav nav a,.pill,.seek{height:44px}.seek{width:44px}.brand{flex:none;width:44px;justify-content:center;margin:0 0 0 -12px}
 }
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .grid li{opacity:1;transform:none}.float{transform:translate(-50%,-50%) rotate(var(--r));animation:none}*{transition:none!important}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .grid li{opacity:1;transform:none}.float{transform:translate(calc(var(--fw) * -.5),calc(var(--fw) * var(--ar) * -.5)) rotate(var(--r));animation:none}*{transition:none!important}}
 </style>
 </head>
 <body>
