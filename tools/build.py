@@ -21,9 +21,9 @@ def webp_size(path):
 
 BOOK_AREA, BOOK_W, BOOK_H = 11200, 100, 144
 
-def icon_dims(path):
+def icon_dims(path, scale=1):   # scale: a group of things needs more room than one
     w, h = webp_size(os.path.join(ROOT, path))
-    s = (AREA / (w * h)) ** .5
+    s = (AREA / (w * h)) ** .5 * scale
     s = min(s, MAX_W / w, MAX_H / h)
     return round(w * s), round(h * s)
 
@@ -61,8 +61,9 @@ def shelf(i, sh):
                      else f'<span class="cover blank" style="width:{w}px;height:{h}px">{e(it["name"])}</span>')
             out.append(f'<li><div class="stand"><span class="book">{now}{cover}</span></div><b>{e(it["name"])}</b>{by}</li>')
         else:
-            w, h = icon_dims(it['img'])
-            out.append(f'<li><div class="tile"><img src="{ver(it["img"])}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async"></div><b>{e(it["name"])}</b>{by}</li>')
+            w, h = icon_dims(it['img'], it.get('scale', 1))
+            tag, end = (f'a class="tile" href="{e(it["url"])}" aria-label="{e(it["name"])}, the project"', 'a') if it.get('url') else ('div class="tile"', 'div')
+            out.append(f'<li><{tag}><img src="{ver(it["img"])}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async"></{end}><b>{e(it["name"])}</b>{by}</li>')
     out += ['</ul>', '</section>']
     return '\n'.join(out)
 
