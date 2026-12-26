@@ -79,7 +79,7 @@ h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--bulb) 6
 .btn.ghost{background:var(--glass);border:1px solid var(--line)}
 
 /* facts band */
-.facts{margin:0 12px;border-radius:var(--r);background:var(--band);color:#fff;display:grid;grid-template-columns:repeat(4,1fr)}
+.facts{margin:0 12px;border-radius:var(--r);background:var(--band);color:#fff;display:grid;grid-template-columns:repeat(3,1fr)}
 .fact{padding:32px;border-right:1px solid var(--dark-line)}
 .fact:last-child{border-right:0}
 .fact b{display:block;font-size:clamp(40px,4.4vw,64px);line-height:1;font-weight:700;letter-spacing:-.04em;color:var(--bulb)}
@@ -141,7 +141,7 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
   .nav nav{overflow-x:auto;scrollbar-width:none;max-width:calc(100vw - 210px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent);mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent)}
   .nav nav::-webkit-scrollbar{display:none}.brand span{display:none}.brand{margin-right:2px}}
 @media (max-width:760px){
-  .facts{grid-template-columns:repeat(2,1fr)}.fact:nth-child(2){border-right:0}.fact:nth-child(-n+2){border-bottom:1px solid var(--dark-line)}.fact{padding:24px 20px}
+  .facts{grid-template-columns:repeat(2,1fr)}.fact:nth-child(2){border-right:0}.fact:nth-child(-n+2){border-bottom:1px solid var(--dark-line)}.fact:last-child{grid-column:1/-1}.fact{padding:24px 20px}
   .float{width:calc(var(--w) * .6)}.float.mid{display:none}
   .hero{padding:128px 20px 152px;min-height:0}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{height:140px}
@@ -189,7 +189,6 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
   <div class="fact"><b data-n="57">57</b><span>things, all of them</span></div>
   <div class="fact"><b data-n="6">6</b><span>shelves</span></div>
   <div class="fact"><b data-n="24">24</b><span>books, mostly Michael Lewis</span></div>
-  <div class="fact"><b>0</b><span>trackers on this page</span></div>
 </section>
 
 <main id="list">
@@ -290,7 +289,7 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
     <p>Things is a page from Jaybulb, one person in Langley, BC making apps, games and tools.</p>
   </div>
   <nav aria-label="Elsewhere"><a href="https://jaybulb.com/#apps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Apps</a><a href="https://github.com/nulljosh/things"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>GitHub</a><a href="mailto:info@jaybulb.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM4 7l8 6 8-6"/></svg>Email</a></nav>
-  <small>&copy; 2026 Joshua Trommel &middot; Made in Langley, BC &middot; <a href="/privacy">Privacy</a> &middot; Updated 18 Dec 2026 &middot; v1.8.1</small>
+  <small>&copy; 2026 Joshua Trommel &middot; Made in Langley, BC &middot; Nothing here tracks you. &middot; Updated 25 Dec 2026 &middot; v1.8.2</small>
 </footer>
 
 <script>
