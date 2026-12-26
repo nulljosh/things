@@ -8,29 +8,30 @@
 <title>Things. Everything Joshua Trommel uses.</title>
 <meta name="description" content="Everything I use. {{TOTAL}} things on {{SHELVES}} shelves, nothing more.">
 <link rel="icon" type="image/svg+xml" href="pwa/favicon.svg">
+<link rel="apple-touch-icon" href="pwa/apple-touch-icon.png">
 <link rel="canonical" href="https://things.jaybulb.com/">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://things.jaybulb.com/">
 <meta property="og:title" content="Things. Everything Joshua Trommel uses.">
 <meta property="og:description" content="Everything I use. {{TOTAL}} things on {{SHELVES}} shelves, nothing more.">
-<meta property="og:image" content="https://things.jaybulb.com/images/og.png">
+<meta property="og:image" content="https://things.jaybulb.com/{{OG}}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <script>document.documentElement.classList.add('js')</script>
-<link rel="stylesheet" href="brand/tokens.css?v=20261020">
+<link rel="stylesheet" href="{{TOKENS}}">
 <style>
 :root{--g4:4px;--g8:8px;--g12:12px;--g16:16px;--g24:24px;--g32:32px;--g48:48px;--bg:#fff;--fg:#1d1d1f;--sub:#6e6e73;--line:#e5e5ea;--tile:#f5f5f7;--tile-2:#f5f5f7;--dark:#101113;--dark-sub:#9aa0a8;--dark-line:#26282c;
   --accent:var(--bulb);--r:28px;--ease:cubic-bezier(.2,.7,.2,1);--ledge:#e1e4e8;--ledge-hi:#f4f5f7;--on-fg:#fff;--glass:color-mix(in srgb,#fff 78%,transparent);
-  --sky:linear-gradient(#eef1f5,#f7f8fa 60%,#eceff3);--clear:#fff;--band:var(--dark);--shadow:rgba(16,18,24,.25)}
+  --sky:linear-gradient(#eef1f5,#f7f8fa 60%,#eceff3);--clear:#fff;--band:var(--dark);--shadow:rgba(16,18,24,.25);--lit:var(--tile);--rim:0 0 0 transparent;--edge:transparent}
 @media (prefers-color-scheme:dark){html h1 em{color:var(--bulb);background:none}:root{--bg:#000;--fg:#f5f5f7;--sub:#a1a1a6;--line:#2c2c2e;--tile:#1c1c1e;--tile-2:#1c1c1e;--ledge:#2a2c31;--ledge-hi:#34363b;
-  --on-fg:#000;--glass:color-mix(in srgb,#1c1c1e 72%,transparent);--sky:linear-gradient(#141416,#0a0a0b 60%,#070708);--clear:#070708;--band:#1c1c1e;--dark-line:#26282d;--shadow:rgba(0,0,0,.6)}}
+  --on-fg:#000;--glass:color-mix(in srgb,#1c1c1e 72%,transparent);--sky:linear-gradient(#141416,#0a0a0b 60%,#070708);--clear:#070708;--band:#1c1c1e;--dark-line:#26282d;--shadow:rgba(0,0,0,.6);--lit:radial-gradient(circle at 50% 44%,#4a4a4f,#1c1c1e 74%);--rim:0 0 1px rgba(255,255,255,.35);--edge:rgba(255,255,255,.22)}}
 *,*::before,*::after{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
+html{scroll-behavior:smooth;scroll-padding-top:32px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{margin:0;font-family:var(--font);background:var(--bg);color:var(--fg);-webkit-font-smoothing:antialiased;line-height:1.5}
-::selection{background:var(--bulb);color:var(--fg)}
+::selection{background:var(--bulb);color:#1d1d1f}
 a{color:inherit}
 a:focus-visible,button:focus-visible{outline:4px solid color-mix(in srgb,var(--fg) 30%,transparent);outline-offset:2px;border-radius:999px}
 .skip{position:absolute;left:-999px}.skip:focus{left:16px;top:16px;z-index:9;background:var(--fg);color:var(--on-fg);padding:8px 16px;border-radius:999px}
@@ -39,12 +40,15 @@ a:focus-visible,button:focus-visible{outline:4px solid color-mix(in srgb,var(--f
 .nav{position:fixed;z-index:5;top:max(12px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:4px;padding:4px 4px 4px 16px;
   background:var(--glass);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
   border:1px solid color-mix(in srgb,var(--fg) 8%,transparent);border-radius:999px;box-shadow:0 8px 30px -12px var(--shadow);max-width:calc(100% - 24px)}
-.brand{display:flex;align-items:center;gap:8px;font-weight:700;letter-spacing:-.01em;text-decoration:none;margin-right:8px}
+.brand{display:flex;align-items:center;height:36px;gap:8px;font-weight:700;letter-spacing:-.01em;text-decoration:none;margin-right:8px}
 .brand img{width:18px;height:26px}
 .nav nav{display:flex}
 .nav nav a{display:inline-flex;align-items:center;height:36px;text-decoration:none;font-size:14px;color:var(--sub);padding:0 12px;border-radius:999px;white-space:nowrap;transition:color .2s,background-color .2s}
 .nav nav a:hover,.nav nav a[aria-current]{color:var(--fg);background:var(--tile)}
 .nav nav a[aria-current]{font-weight:600}
+.seek{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:999px;color:var(--sub);transition:color .2s,background-color .2s}
+.seek:hover{color:var(--fg);background:var(--tile)}
+.seek svg{width:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .pill{display:inline-flex;align-items:center;height:36px;padding:0 16px;border-radius:999px;background:var(--fg);color:var(--on-fg);text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
 
 /* hero: a card of sky with the things themselves drifting at three depths */
@@ -54,24 +58,26 @@ a:focus-visible,button:focus-visible{outline:4px solid color-mix(in srgb,var(--f
              radial-gradient(ellipse 36% 30% at 50% 8%,color-mix(in srgb,var(--bulb) 30%,transparent),transparent 70%),
              var(--sky)}
 .hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.5;
-  background-image:radial-gradient(color-mix(in srgb,var(--fg) 9%,transparent) 1px,transparent 1.4px);background-size:18px 18px;
+  --rule:color-mix(in srgb,var(--fg) 14%,transparent) 1px,transparent 1px;background:linear-gradient(var(--rule)) 50% 50%/48px 48px,linear-gradient(90deg,var(--rule)) 50% 50%/48px 48px;
   -webkit-mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,transparent 35%,#000 100%);mask-image:radial-gradient(ellipse 80% 70% at 50% 50%,transparent 35%,#000 100%)}
 .sky{position:absolute;inset:0;z-index:-1;pointer-events:none}
 .float{position:absolute;left:var(--x);top:var(--y);width:var(--w);height:auto;
   transform:translate(-50%,-50%) translate(calc(var(--mx,0) * var(--k) * 1px),calc((var(--my,0) * var(--k) - var(--sy,0) * var(--k) * .06) * 1px)) rotate(var(--r));
-  filter:drop-shadow(0 18px 18px rgba(16,18,24,.14));will-change:transform}
+  filter:drop-shadow(var(--rim)) drop-shadow(0 18px 18px rgba(16,18,24,.14));will-change:transform}
+.sky.rest .float{animation-play-state:paused}
 .float{animation:bob var(--t,7s) ease-in-out var(--dl,0s) infinite alternate}
 @keyframes bob{from{translate:0 calc(var(--a,10px) * -.5);rotate:-1.2deg}to{translate:0 calc(var(--a,10px) * .5);rotate:1.2deg}}
 .float.d1{--a:6px;--t:9s}.float.d2{--a:10px;--t:7.2s}.float.d3{--a:14px;--t:6s}
-.float.d1{--k:6;opacity:.5;filter:blur(1.2px) drop-shadow(0 10px 10px rgba(16,18,24,.1))}
+.float.d1{--k:6;opacity:.5;filter:blur(1.2px) drop-shadow(var(--rim)) drop-shadow(0 10px 10px rgba(16,18,24,.1))}
 .float.d2{--k:14;opacity:.85}
 .float.d3{--k:26}
 .float img{display:block;width:100%}
 .hero-copy{position:relative;max-width:900px}
-.label{margin:0 0 16px;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--sub)}
+.label,.fact span,.count{font:500 12px/1.5 ui-monospace,"SF Mono",Menlo,monospace;letter-spacing:.06em;text-transform:uppercase}
+.label{margin:0 0 16px;color:var(--sub)}
 h1{margin:0;font-size:clamp(46px,8vw,104px);line-height:.98;letter-spacing:-.045em;font-weight:800}
 h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--bulb) 62%,var(--bulb) 92%,transparent 92%);padding:0 .06em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.lead{margin:24px auto 0;max-width:34em;font-size:clamp(17px,1.6vw,20px);color:var(--sub)}
+.lead{text-wrap:balance;margin:24px auto 0;max-width:30em;font-size:clamp(17px,1.6vw,20px);color:var(--sub)}
 .cta{margin-top:32px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:999px;font-size:17px;font-weight:500;letter-spacing:-.022em;text-decoration:none;transition:transform .2s var(--ease),background-color .2s}
 .btn:hover{transform:translateY(-1px)}
@@ -83,10 +89,10 @@ h1 em{font-style:normal;background:linear-gradient(transparent 62%,var(--bulb) 6
 .fact{padding:32px;border-right:1px solid var(--dark-line)}
 .fact:last-child{border-right:0}
 .fact b{display:block;font-size:clamp(40px,4.4vw,64px);line-height:1;font-weight:700;letter-spacing:-.04em;color:var(--bulb)}
-.fact span{display:block;margin-top:8px;color:var(--dark-sub);font-size:15px}
+.fact span{display:block;margin-top:8px;color:var(--dark-sub)}
 
 /* find: type to filter every shelf */
-.find{position:sticky;top:76px;z-index:3;display:flex;align-items:center;gap:12px;max-width:520px;margin:8px auto 0}
+.find{display:flex;scroll-margin-top:56px;align-items:center;gap:12px;max-width:520px;margin:8px auto 0}
 .find input{flex:1;height:48px;border-radius:999px;border:1px solid var(--line);background:var(--glass);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
   color:var(--fg);font:inherit;font-size:16px;padding:0 20px 0 44px;outline:none;box-shadow:0 8px 30px -18px var(--shadow);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%238a8f97' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E");
@@ -107,24 +113,27 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
 .shelf-head{display:flex;align-items:baseline;gap:16px;padding-bottom:24px;margin-bottom:24px;border-bottom:1px solid var(--line)}
 .shelf-head h2{margin:0;font-size:clamp(30px,3.4vw,44px);letter-spacing:-.03em;line-height:1.1;font-weight:700}
 .num{font:600 13px/1 ui-monospace,"SF Mono",Menlo,monospace;color:var(--sub);background:var(--tile);border-radius:8px;padding:6px 8px;align-self:center}
-.count{margin-left:auto;color:var(--sub);font-size:15px}
-.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:32px 16px}
+.count{margin-left:auto;color:var(--sub);white-space:nowrap}
+.grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(184px,1fr));gap:32px 16px}
 .grid li{min-width:0}
-.tile{height:176px;border-radius:var(--r);background:var(--tile);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tile{height:176px;border-radius:var(--r);background:var(--lit);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .tile img{max-width:82%;height:auto;transition:transform .35s var(--ease);filter:drop-shadow(0 10px 12px rgba(16,18,24,.1))}
 .grid li:hover .tile img{transform:translateY(-5px) scale(1.04)}
+.grid b,.grid span{text-wrap:pretty}
 .grid b{display:block;margin-top:12px;font-size:17px;font-weight:600;letter-spacing:-.022em;line-height:24px}
 .grid span{display:block;font-size:15px;line-height:20px;color:var(--sub)}
 
 /* books stand on ledges: the ledge is each cell's floor, so a row reads as one shelf */
 .books .grid{grid-template-columns:repeat(auto-fill,minmax(152px,1fr));gap:32px 0}
+.books .shelf-head{margin-bottom:40px}
 .books li{padding:0}
-.books .cover{display:block;width:90px;height:136px;object-fit:cover;margin:0 auto;border-radius:2px 4px 4px 2px;
+.stand{height:148px;display:flex;align-items:flex-end;justify-content:center}
+.book{position:relative;display:block;padding:0!important}
+.books .cover{display:block;outline:1px solid var(--edge);outline-offset:-1px;border-radius:2px 4px 4px 2px;
   box-shadow:inset 4px 0 0 rgba(255,255,255,.18),0 1px 0 rgba(0,0,0,.25),6px 10px 18px -6px rgba(16,18,24,.35);transition:transform .35s var(--ease);position:relative}
 .books li:hover .cover{transform:translateY(-6px) rotate(-2deg)}
 .books li>span{padding:0 12px}
-.books li{position:relative}
-.now{position:absolute;z-index:1;top:-12px;left:50%;transform:translateX(-50%);font:600 13px/18px var(--font);font-style:normal;white-space:nowrap;background:var(--bulb);color:#1d1d1f;border-radius:8px;padding:2px 8px}
+.now{position:absolute;z-index:1;bottom:calc(100% + 8px);left:50%;transform:translateX(-50%);font:600 13px/18px var(--font);font-style:normal;white-space:nowrap;background:var(--bulb);color:#1d1d1f;border-radius:8px;padding:2px 8px}
 .cover.blank{display:flex;align-items:center;justify-content:center;padding:8px;text-align:center;font-size:13px;line-height:18px;font-weight:600;background:var(--tile);color:var(--fg)}
 .books li>b{margin-top:0;padding:16px 12px 0;border-top:8px solid var(--ledge);box-shadow:inset 0 1px 0 var(--ledge-hi)}
 
@@ -132,21 +141,28 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
 .foot{margin:48px 12px max(12px,env(safe-area-inset-bottom));border-radius:var(--r);background:var(--bulb);color:#0b0b0c;--fg:#0b0b0c;padding:48px 48px 32px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:end}
 .foot h2{margin:0;font-size:clamp(32px,4vw,56px);line-height:1.04;letter-spacing:-.035em;font-weight:700}
 .foot p{margin:12px 0 0;max-width:32em}
-.foot nav{display:flex;gap:8px;flex-wrap:wrap}
+.foot nav{display:flex;gap:8px;flex-wrap:wrap;max-width:520px;justify-content:flex-end}
 .foot svg{width:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
 .foot nav a{display:inline-flex;align-items:center;gap:8px;height:48px;padding:0 20px;border-radius:999px;background:#1d1d1f;color:#fff;text-decoration:none;font-size:17px;font-weight:500;letter-spacing:-.022em}
+.foot small a{text-underline-offset:3px}
 .foot small{grid-column:1/-1;color:color-mix(in srgb,var(--fg) 70%,transparent);font-size:13px;border-top:1px solid color-mix(in srgb,var(--fg) 14%,transparent);padding-top:24px}
+/* the bulb set in dots, same as jaybulb.com */
+.foot canvas{display:none;position:absolute;left:0;bottom:0;width:100%;height:360px;pointer-events:none}
+.foot.dots{position:relative;overflow:hidden;padding-bottom:376px}.foot.dots canvas{display:block}
 
-@media (max-width:980px){.float.d1{display:none}
+@media (max-width:1100px){.float{width:calc(var(--w) * .8)}}
+@media (hover:none){.find kbd{display:none}}
+@media (max-width:980px){.float{width:calc(var(--w) * .68)}.float.d1{display:none}
   .nav nav{overflow-x:auto;scrollbar-width:none;max-width:calc(100vw - 210px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent);mask-image:linear-gradient(90deg,transparent,#000 12px,#000 calc(100% - 12px),transparent)}
-  .nav nav::-webkit-scrollbar{display:none}.brand span{display:none}.brand{margin-right:2px}}
+  .nav nav::-webkit-scrollbar{display:none}.brand span{display:none}.brand{width:36px;justify-content:center;margin:0 0 0 -8px}}
 @media (max-width:760px){
   .facts{grid-template-columns:repeat(2,1fr)}.fact:nth-child(2){border-right:0}.fact:nth-child(-n+2){border-bottom:1px solid var(--dark-line)}.fact:last-child{grid-column:1/-1}.fact{padding:24px 20px}
-  .float{width:calc(var(--w) * .6)}.float.mid{display:none}
-  .hero{padding:128px 20px 152px;min-height:0}
+  .float{display:none}.float.ph{display:block;left:var(--px);top:var(--py);width:var(--pw)}
+  .hero{padding:216px 20px 168px;min-height:0}h1{font-size:min(46px,11vw)}
   .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{height:140px}
-  .books .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.books .cover{width:76px;height:115px}
-  .foot{grid-template-columns:1fr;padding:32px 24px 24px}
+  .books .grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stand{height:124px}.books .cover{zoom:.82}
+  .foot{grid-template-columns:1fr;padding:32px 24px 24px}.foot canvas{height:300px}.foot.dots{padding-bottom:316px}.foot nav{justify-content:flex-start}
+  .brand,.nav nav a,.pill,.seek{height:44px}.seek{width:44px}.brand{flex:none;width:44px;justify-content:center;margin:0 0 0 -12px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .grid li{opacity:1;transform:none}.float{transform:translate(-50%,-50%) rotate(var(--r));animation:none}*{transition:none!important}}
 </style>
@@ -156,10 +172,11 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
 <header class="nav" aria-label="Site">
   <a class="brand" href="#top" aria-label="Things, top"><img src="pwa/logo.svg" alt="" width="18" height="26"><span>Things</span></a>
   <nav aria-label="Shelves">{{NAV}}</nav>
+  <a class="seek" href="#q" aria-label="Find a thing"><svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="8" cy="8" r="6"/><path d="m13 13 4 4"/></svg></a>
   <a class="pill" href="https://jaybulb.com">Jaybulb</a>
 </header>
 
-<section class="hero" id="top">
+<section class="hero" id="top" aria-label="Introduction">
   <div class="sky" id="sky" aria-hidden="true">
 {{SKY}}
   </div>
@@ -175,9 +192,9 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
 </section>
 
 <section class="facts" aria-label="In numbers">
-  <div class="fact"><b data-n="{{TOTAL}}">{{TOTAL}}</b><span>things, all of them</span></div>
+  <div class="fact"><b data-n="{{TOTAL}}">{{TOTAL}}</b><span>things in all</span></div>
   <div class="fact"><b data-n="{{SHELVES}}">{{SHELVES}}</b><span>shelves</span></div>
-  <div class="fact"><b data-n="{{BOOKS}}">{{BOOKS}}</b><span>books, mostly Michael Lewis</span></div>
+  <div class="fact"><b data-n="{{BOOKS}}">{{BOOKS}}</b><span>{{BOOKLINE}}</span></div>
 </section>
 
 <main id="list">
@@ -189,10 +206,11 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
 <footer class="foot">
   <div>
     <h2>Bright ideas,<br>written down.</h2>
-    <p>Things is a page from Jaybulb, one person in Langley, BC making apps, games and tools.</p>
+    <p>Things is a page from Jaybulb, one person in Vancouver, BC making apps, games and tools.</p>
   </div>
   <nav aria-label="Elsewhere"><a href="https://jaybulb.com/#apps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Apps</a><a href="https://github.com/nulljosh/things"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>GitHub</a><a href="mailto:info@jaybulb.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM4 7l8 6 8-6"/></svg>Email</a></nav>
-  <small>&copy; 2026 Joshua Trommel &middot; Made in Langley, BC &middot; Nothing here tracks you. &middot; Updated {{UPDATED}} &middot; v{{VERSION}}</small>
+  <small>&copy; 2026 Joshua Trommel &middot; Made in Vancouver, BC &middot; <a href="/privacy">Privacy</a> &middot; Updated {{UPDATED}} &middot; v{{VERSION}}</small>
+  <canvas aria-hidden="true"></canvas>
 </footer>
 
 <script>
@@ -200,17 +218,19 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
 (() => {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const sky = document.getElementById('sky'), hero = sky.parentElement;
-  let mx = 0, my = 0, tx = 0, ty = 0, raf = 0;
+  let mx = 0, my = 0, tx = 0, ty = 0, sy = 0, raf = 0;
   const tick = () => {
-    tx += (mx - tx) * .08; ty += (my - ty) * .08;
+    const target = Math.min(scrollY, innerHeight);
+    tx += (mx - tx) * .08; ty += (my - ty) * .08; sy += (target - sy) * .15;
     sky.style.setProperty('--mx', tx.toFixed(3)); sky.style.setProperty('--my', ty.toFixed(3));
-    sky.style.setProperty('--sy', Math.min(scrollY, innerHeight).toFixed(0));
-    raf = Math.abs(mx - tx) + Math.abs(my - ty) > .002 ? requestAnimationFrame(tick) : 0;
+    sky.style.setProperty('--sy', sy.toFixed(1));
+    raf = Math.abs(mx - tx) + Math.abs(my - ty) > .002 || Math.abs(target - sy) > .5 ? requestAnimationFrame(tick) : 0;
   };
   const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
   hero.addEventListener('pointermove', e => { const r = hero.getBoundingClientRect(); mx = -((e.clientX - r.left) / r.width - .5); my = -((e.clientY - r.top) / r.height - .5); go(); });
+  new IntersectionObserver(([e]) => sky.classList.toggle('rest', !e.isIntersecting)).observe(hero);
   hero.addEventListener('pointerleave', () => { mx = my = 0; go(); });
-  addEventListener('scroll', () => { sky.style.setProperty('--sy', Math.min(scrollY, innerHeight).toFixed(0)); }, { passive: true });
+  addEventListener('scroll', go, { passive: true });
 })();
 
 // Shelves rise in as they arrive; the nav marks the shelf you're on; the facts count up once.
@@ -247,8 +267,57 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
     none.style.display = hits ? 'none' : 'block';
   };
   q.addEventListener('input', run);
+  document.querySelector('.seek').addEventListener('click', e => { e.preventDefault(); q.focus({ preventScroll: true }); q.closest('.find').scrollIntoView({ block: 'start' }); });
   q.addEventListener('keydown', e => { if (e.key === 'Escape') { q.value = ''; run(); q.blur(); } });
-  addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== q && !e.metaKey && !e.ctrlKey) { e.preventDefault(); q.focus({ preventScroll: true }); q.scrollIntoView({ block: 'center', behavior: 'smooth' }); } });
+  addEventListener('keydown', e => { if (e.key === '/' && document.activeElement !== q && !e.metaKey && !e.ctrlKey) { e.preventDefault(); q.focus({ preventScroll: true }); q.closest('.find').scrollIntoView({ block: 'start' }); } });
+})();
+
+// Footer: the bulb set in dots. It swings on its cord, breathes, and its light goes out in rings; a finger or the mouse sends one too. Rests when unseen; one still frame for reduced motion.
+(() => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, S = 8;
+  const foot = document.querySelector('.foot'), c = foot.querySelector('canvas'), ctx = c.getContext('2d'), mark = new Image();
+  let dots = [], taps = [], seen = false, raf = 0, W = 0, H = 0;
+  const draw = t => {
+    ctx.clearRect(0, 0, c.width, c.height); ctx.beginPath();
+    const a = still ? 0 : Math.sin(t / 1100) * .16, cos = Math.cos(a), sin = Math.sin(a), breath = still ? .5 : .5 + .5 * Math.sin(t / 900);
+    const gx = W / 2 - sin * H * .45, gy = H * .4, cols = mark.cols, rows = mark.rows;
+    taps = taps.filter(p => t - p.t < 2200);
+    for (const [x, y] of dots) {
+      // the picture is turned round the top of the cord, so each dot looks up where it would have been
+      const u = x - W / 2, v = y, sx = Math.floor((u * cos + v * sin + W / 2) / S), sy = Math.floor((v * cos - u * sin) / S);
+      const ink = sx < 0 || sy < 0 || sx >= cols || sy >= rows ? 0 : mark.ink[sy * cols + sx];
+      let r;
+      if (ink > .05) r = .08 + .36 * ink * (ink < .6 ? .7 + .6 * breath : 1);
+      else {
+        const d = Math.hypot(x - gx, y - gy), ring = still ? 0 : Math.max(0, Math.cos(d / 26 - t / 420)) ** 4;
+        r = .07 + .27 * ring * Math.max(0, 1 - d / (W < 600 ? 300 : 620));
+      }
+      for (const p of taps) { const d = Math.hypot(x - p.x, y - p.y) - (t - p.t) * .22; r += .2 * Math.exp(-d * d / 300) * (1 - (t - p.t) / 2200); }
+      r = Math.min(.48, r) * S; ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, 7);
+    }
+    ctx.fill();
+    raf = seen && !still ? requestAnimationFrame(draw) : 0;
+  };
+  const go = () => { cancelAnimationFrame(raf); draw(performance.now()); };
+  const size = () => {
+    const w = c.clientWidth, h = c.clientHeight, dpr = Math.min(2, devicePixelRatio || 1), cols = Math.ceil(w / S), rows = Math.ceil(h / S);
+    const small = document.createElement('canvas'); small.width = cols; small.height = rows;
+    const s = small.getContext('2d'), mh = rows * .88, mw = mh * mark.width / mark.height;
+    s.drawImage(mark, (cols - mw) / 2, rows * .04, mw, mh);
+    const p = s.getImageData(0, 0, cols, rows).data; // one pixel a dot: black line big, yellow glass middling, empty small
+    mark.cols = cols; mark.rows = rows; W = w; H = h;
+    mark.ink = Array.from({ length: cols * rows }, (_, i) => { const k = i * 4, light = (p[k] * .3 + p[k + 1] * .59 + p[k + 2] * .11) / 255; return p[k + 3] / 255 * (1 - .65 * light); });
+    dots = Array.from({ length: cols * rows }, (_, i) => [(i % cols + .5) * S, (Math.floor(i / cols) + .5) * S]);
+    c.width = w * dpr; c.height = h * dpr; ctx.scale(dpr, dpr); go();
+  };
+  mark.src = 'pwa/logo.svg';
+  mark.decode().then(() => {
+    foot.classList.add('dots'); size();
+    new ResizeObserver(size).observe(c);
+    const tap = e => { const b = c.getBoundingClientRect(), t = performance.now(); if (!still && e.clientY > b.top && (!taps.length || t - taps.at(-1).t > 160)) taps.push({ x: e.clientX - b.left, y: e.clientY - b.top, t }); };
+    foot.addEventListener('pointerdown', tap); foot.addEventListener('pointermove', tap);
+    new IntersectionObserver(([e]) => { seen = e.isIntersecting; go(); }).observe(c);
+  }).catch(() => foot.classList.remove('dots'));
 })();
 </script>
 </body>

@@ -3,7 +3,7 @@
 
 Icons are sized by visual area, not by box: a tall phone and a wide keyboard get the same amount of ink, so no
 object looks smaller than its neighbours. Counts in the title, hero and facts come from the list itself."""
-import json, os, struct, html, datetime
+import json, os, re, struct, html, datetime, hashlib, collections
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AREA, MAX_W, MAX_H = 104 * 76, 150, 112   # css px
@@ -19,11 +19,30 @@ def webp_size(path):
         n = int.from_bytes(b[21:25], 'little'); return (n & 0x3fff) + 1, ((n >> 14) & 0x3fff) + 1
     raise ValueError(path)
 
+BOOK_AREA, BOOK_W, BOOK_H = 11200, 100, 144
+
 def icon_dims(path):
     w, h = webp_size(os.path.join(ROOT, path))
     s = (AREA / (w * h)) ** .5
     s = min(s, MAX_W / w, MAX_H / h)
     return round(w * s), round(h * s)
+
+def cover_dims(path):
+    """A cover's own shape, sized so every book looks about the same distance away."""
+    b = open(os.path.join(ROOT, path), 'rb').read()
+    if path.endswith('.svg'):
+        w, h = map(float, re.search(rb'viewBox="0 0 ([\d.]+) ([\d.]+)"', b).groups())
+    else:
+        i = 2
+        while not 0xC0 <= b[i + 1] <= 0xC3:
+            i += 2 + int.from_bytes(b[i + 2:i + 4], 'big')
+        h, w = struct.unpack('>HH', b[i + 5:i + 9])
+    s = min((BOOK_AREA / (w * h)) ** .5, BOOK_W / w, BOOK_H / h)
+    return round(w * s), round(h * s)
+
+def ver(path):
+    """path?v=hash, so a changed file gets a new URL and an unchanged one stays cached."""
+    return f"{path}?v={hashlib.md5(open(os.path.join(ROOT, path), 'rb').read()).hexdigest()[:8]}"
 
 e = lambda t: html.escape(t, quote=True)
 slug = lambda t: ''.join(c if c.isalnum() else '-' for c in t.lower()).strip('-')
@@ -37,12 +56,13 @@ def shelf(i, sh):
         by = f'<span>{e(it["by"])}</span>' if it.get('by') else ''
         if books:
             now = '<i class="now">Reading now</i>' if it.get('reading') else ''
-            cover = (f'<img class="cover" src="{it["img"]}" alt="" width="90" height="136" loading="lazy" decoding="async">' if it.get('img')
-                     else f'<span class="cover blank">{e(it["name"])}</span>')
-            out.append(f'<li>{now}{cover}<b>{e(it["name"])}</b>{by}</li>')
+            w, h = cover_dims(it['img']) if it.get('img') else (90, 136)
+            cover = (f'<img class="cover" src="{ver(it["img"])}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async">' if it.get('img')
+                     else f'<span class="cover blank" style="width:{w}px;height:{h}px">{e(it["name"])}</span>')
+            out.append(f'<li><div class="stand"><span class="book">{now}{cover}</span></div><b>{e(it["name"])}</b>{by}</li>')
         else:
             w, h = icon_dims(it['img'])
-            out.append(f'<li><div class="tile"><img src="{it["img"]}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async"></div><b>{e(it["name"])}</b>{by}</li>')
+            out.append(f'<li><div class="tile"><img src="{ver(it["img"])}" alt="" width="{w}" height="{h}" loading="lazy" decoding="async"></div><b>{e(it["name"])}</b>{by}</li>')
     out += ['</ul>', '</section>']
     return '\n'.join(out)
 
@@ -50,19 +70,20 @@ def main():
     data = json.load(open(os.path.join(ROOT, 'things.json')))
     total = sum(len(s['items']) for s in data)
     books = sum(len(s['items']) for s in data if s['shelf'] == 'Books')
+    author, n = collections.Counter(it['by'] for s in data if s['shelf'] == 'Books' for it in s['items'] if it.get('by')).most_common(1)[0]
     brands = len({it['by'] for s in data if s['shelf'] != 'Books' for it in s['items'] if it.get('by')})
-    # the objects that float around the headline: (icon, x%, y%, depth 1-3, size px, tilt deg)
-    sky = [('mac-mini-m4', 8, 11, 2, 118, -6), ('acoustic-guitar', 88, 22, 3, 150, 8), ('yeti', 18, 66, 3, 108, 4),
-           ('apple-watch-ultra', 87, 62, 2, 96, -8), ('992', 4, 44, 1, 92, 10), ('classic-pencils', 95, 47, 1, 78, -14),
-           ('yankees-cap', 29, 12, 1, 74, 6), ('studio3', 70, 84, 1, 84, 12), ('notebook', 30, 86, 2, 80, -10),
-           ('pinocchio-puppet', 68, 10, 1, 78, -4), ('tortoise-shell-rounds', 50, 92, 1, 84, 0), ('air96-v2', 92, 82, 2, 120, -6)]
-    sky_html = '\n'.join(f'<img class="float d{d}{" mid" if 20 < y < 80 else ""}" src="images/icons/{n}.webp" alt="" style="--x:{x}%;--y:{y}%;--w:{w}px;--r:{r}deg;--dl:-{i * 1.7 % 6:.1f}s">'
-                         for i, (n, x, y, d, w, r) in enumerate(sky))
+    # the objects that float around the headline: icon, x%, y%, depth 1-3, size px, tilt deg, then x%, y%, size on a phone (None: not on phones)
+    sky = [('mac-mini-m4', 9, 14, 2, 118, -6, (17, 17, 84)), ('acoustic-guitar', 90, 25, 3, 138, 8, (85, 19, 56)), ('yeti', 12, 68, 3, 104, 4, (15, 88, 50)),
+           ('apple-watch-ultra', 88, 67, 2, 96, -8, (51, 17, 56)), ('992', 5.5, 42, 1, 92, 10, None), ('classic-pencils', 95, 48, 1, 78, -14, None),
+           ('yankees-cap', 23, 21, 1, 74, 6, None), ('studio3', 71, 86, 1, 84, 12, None), ('notebook', 29, 88, 2, 80, -10, (49, 89, 56)),
+           ('pinocchio-puppet', 76, 17, 1, 70, -4, None), ('tortoise-shell-rounds', 50, 93, 1, 84, 0, None), ('air96-v2', 91, 88, 2, 120, -6, (82, 89, 88))]
+    sky_html = '\n'.join(f'<img class="float d{d}{" ph" if ph else ""}" src="{ver(f'images/icons/{n}.webp')}" alt="" style="--x:{x}%;--y:{y}%;--w:{w}px;--r:{r}deg;--dl:-{i * 1.7 % 6:.1f}s'
+                         + (f';--px:{ph[0]}%;--py:{ph[1]}%;--pw:{ph[2]}px' if ph else '') + '">' for i, (n, x, y, d, w, r, ph) in enumerate(sky))
     nav = ''.join(f'<a href="#{slug(s["shelf"])}">{e(s["shelf"])}</a>' for s in data)
     shelves = '\n'.join(shelf(i + 1, s) for i, s in enumerate(data))
     page = open(os.path.join(ROOT, 'tools', 'page.html')).read()
-    for k, v in {'TOTAL': str(total), 'SHELVES': str(len(data)), 'BOOKS': str(books), 'BRANDS': str(brands),
-                 'NAV': nav, 'SKY': sky_html, 'LIST': shelves,
+    for k, v in {'TOTAL': str(total), 'SHELVES': str(len(data)), 'BOOKS': str(books), 'BRANDS': str(brands), 'BOOKLINE': f'books, {n} by {e(author)}',
+                 'TOKENS': ver('brand/tokens.css'), 'OG': ver('pwa/og-image.jpg'), 'NAV': nav, 'SKY': sky_html, 'LIST': shelves,
                  'VERSION': open(os.path.join(ROOT, 'VERSION')).read().strip(),
                  'UPDATED': datetime.date.today().strftime('%-d %b %Y')}.items():
         page = page.replace('{{' + k + '}}', v)

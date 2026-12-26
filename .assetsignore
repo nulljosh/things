@@ -7,3 +7,7 @@ LICENSE
 .assetsignore
 .wrangler
 .gitignore
+tools
+roadmap.md
+VERSION
+things.json

@@ -5,3 +5,4 @@ routes = [{ pattern = "things.jaybulb.com", custom_domain = true }]
 
 [assets]
 directory = "."
+not_found_handling = "404-page"
