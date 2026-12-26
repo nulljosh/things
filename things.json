@@ -28,23 +28,21 @@
     "img": "images/icons/air96-v2.webp"
    },
    {
-    "name": "Ergonomic Mouse",
-    "by": "Incase",
-    "img": "images/icons/ergonomic-mouse.webp"
+    "name": "Magic Mouse",
+    "by": "Apple",
+    "img": "images/icons/magic-mouse.webp"
    },
    {
-    "name": "Pi 4",
-    "by": "Raspberry Pi",
-    "img": "images/icons/pi-4.webp"
+    "name": "Joshua Tree",
+    "by": "Raspberry Pi 4, Blue Yeti, Incase mouse, spare keyboard",
+    "img": "images/icons/joshua-tree.webp",
+    "url": "https://joshuatree.jaybulb.com",
+    "scale": 1.4
    },
    {
     "name": "Apple Watch Ultra",
     "by": "Apple",
     "img": "images/icons/apple-watch-ultra.webp"
-   },
-   {
-    "name": "Spare keyboard",
-    "img": "images/icons/spare-keyboard.webp"
    },
    {
     "name": "Power bank",
@@ -56,11 +54,6 @@
  {
   "shelf": "Sound",
   "items": [
-   {
-    "name": "Yeti",
-    "by": "Blue",
-    "img": "images/icons/yeti.webp"
-   },
    {
     "name": "MR3",
     "by": "Edifier",
