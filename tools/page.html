@@ -241,9 +241,9 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
   const rise = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rise.unobserve(e.target); } }), { rootMargin: '0px 0px -10% 0px' });
   shelves.forEach(s => rise.observe(s));
   const spy = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    links.forEach(a => { const on = a.hash === '#' + e.target.id; on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current');
-      if (on) a.parentElement.scrollTo({ left: a.offsetLeft - 24, behavior: still ? 'auto' : 'smooth' }); });
+    const a = links.find(a => a.hash === '#' + e.target.id);
+    if (!e.isIntersecting) return a.removeAttribute('aria-current'); // above the shelves and at the footer, none is marked
+    a.setAttribute('aria-current', 'true'); a.parentElement.scrollTo({ left: a.offsetLeft - 24, behavior: still ? 'auto' : 'smooth' });
   }), { rootMargin: '-45% 0px -50% 0px' });
   shelves.forEach(s => spy.observe(s));
   const facts = document.querySelector('.facts');

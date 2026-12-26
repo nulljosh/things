@@ -19,7 +19,7 @@ Then the `apple` checks over every screen (8pt grid, radii, type scale, 48pt con
 
 ## Ingested 2026-12-14
 - [ ] (Things) "Books currently are mostly read": the books shown are mostly ones already read. Q: mark them read, or swap in current ones?
-- [ ] (Things) Taylor acoustic is darker mahogany
+- [x] (Things) Taylor acoustic is darker mahogany (1.10.0)
 
 ## Ingested 2026-12-19
-- [ ] (Note "Things") JBL is a go: small square blue speaker.
+- [x] (Note "Things") JBL is a go: small square blue speaker. (1.10.0)
