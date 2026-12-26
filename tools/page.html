@@ -164,6 +164,9 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
   .foot{grid-template-columns:1fr;padding:32px 24px 24px}.foot canvas{height:300px}.foot.dots{padding-bottom:316px}.foot nav{justify-content:flex-start}
   .brand,.nav nav a,.pill,.seek{height:44px}.seek{width:44px}.brand{flex:none;width:44px;justify-content:center;margin:0 0 0 -12px}
 }
+/* three narrow columns: long words like Cybersecurity need the room; the smallest phones get two */
+@media (max-width:480px){.books li>b{padding:12px 8px 0;font-size:15px;line-height:20px}.books li>span{padding:0 8px}}
+@media (max-width:359px){.books .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .grid li{opacity:1;transform:none}.float{transform:translate(calc(var(--fw) * -.5),calc(var(--fw) * var(--ar) * -.5)) rotate(var(--r));animation:none}*{transition:none!important}}
 </style>
 </head>

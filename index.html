@@ -164,6 +164,9 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
   .foot{grid-template-columns:1fr;padding:32px 24px 24px}.foot canvas{height:300px}.foot.dots{padding-bottom:316px}.foot nav{justify-content:flex-start}
   .brand,.nav nav a,.pill,.seek{height:44px}.seek{width:44px}.brand{flex:none;width:44px;justify-content:center;margin:0 0 0 -12px}
 }
+/* three narrow columns: long words like Cybersecurity need the room; the smallest phones get two */
+@media (max-width:480px){.books li>b{padding:12px 8px 0;font-size:15px;line-height:20px}.books li>span{padding:0 8px}}
+@media (max-width:359px){.books .grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.js .grid li{opacity:1;transform:none}.float{transform:translate(calc(var(--fw) * -.5),calc(var(--fw) * var(--ar) * -.5)) rotate(var(--r));animation:none}*{transition:none!important}}
 </style>
 </head>
@@ -205,7 +208,7 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
 <section class="facts" aria-label="In numbers">
   <div class="fact"><b data-n="57">57</b><span>things in all</span></div>
   <div class="fact"><b data-n="6">6</b><span>shelves</span></div>
-  <div class="fact"><b data-n="24">24</b><span>books, 5 by Michael Lewis</span></div>
+  <div class="fact"><b data-n="24">24</b><span>books, 6 on the go</span></div>
 </section>
 
 <main id="list">
@@ -251,7 +254,7 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
 <li><div class="tile"><img src="images/icons/polo-bear-hoodie.webp?v=4110feac" alt="" width="79" height="101" loading="lazy" decoding="async"></div><b>Polo Bear hoodie</b><span>Polo Ralph Lauren</span></li>
 <li><div class="tile"><img src="images/icons/1977-sweater.webp?v=9bf30b9b" alt="" width="86" height="92" loading="lazy" decoding="async"></div><b>1977 sweater</b><span>Essentials</span></li>
 <li><div class="tile"><img src="images/icons/jeans-polo-ralph-lauren.webp?v=10837988" alt="" width="86" height="91" loading="lazy" decoding="async"></div><b>Jeans</b><span>Polo Ralph Lauren</span></li>
-<li><div class="tile"><img src="images/icons/jeans-levis.webp?v=45016dbb" alt="" width="91" height="87" loading="lazy" decoding="async"></div><b>Jeans</b><span>Levi&#x27;s</span></li>
+<li><div class="tile"><img src="images/icons/jeans-levis.webp?v=3197053c" alt="" width="91" height="87" loading="lazy" decoding="async"></div><b>Jeans</b><span>Levi&#x27;s</span></li>
 <li><div class="tile"><img src="images/icons/yankees-cap.webp?v=96cff671" alt="" width="99" height="80" loading="lazy" decoding="async"></div><b>Yankees cap</b><span>&#x27;47</span></li>
 <li><div class="tile"><img src="images/icons/dodgers-cap.webp?v=b6f9fd95" alt="" width="99" height="80" loading="lazy" decoding="async"></div><b>Dodgers cap</b></li>
 <li><div class="tile"><img src="images/icons/bag.webp?v=2ae1d332" alt="" width="80" height="99" loading="lazy" decoding="async"></div><b>Bag</b><span>Herschel</span></li>
@@ -260,30 +263,30 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
 <section class="shelf books" id="books" aria-labelledby="h-books">
 <header class="shelf-head"><span class="num">05</span><h2 id="h-books">Books</h2><span class="count">24 things</span></header>
 <ul class="grid">
-<li><div class="stand"><span class="book"><i class="now">Reading now</i><img class="cover" src="images/einstein-and-relativity-the-big-idea.jpg?v=9c33462b" alt="" width="84" height="133" loading="lazy" decoding="async"></span></div><b>Einstein and Relativity: The Big Idea</b><span>Paul Strathern</span></li>
-<li><div class="stand"><span class="book"><i class="now">Reading now</i><img class="cover" src="images/video-game-design-for-dummies.jpg?v=def27bff" alt="" width="95" height="118" loading="lazy" decoding="async"></span></div><b>Video Game Design For Dummies</b></li>
-<li><div class="stand"><span class="book"><i class="now">Reading now</i><img class="cover" src="images/claude-for-dummies.svg?v=b0899ec1" alt="" width="87" height="129" loading="lazy" decoding="async"></span></div><b>Claude For Dummies</b><span>Stephanie Diamond</span></li>
-<li><div class="stand"><span class="book"><img class="cover" src="images/trading-for-canadians-for-dummies.jpg?v=1bafd7c1" alt="" width="94" height="119" loading="lazy" decoding="async"></span></div><b>Trading For Canadians For Dummies</b><span>Michael Griffis</span></li>
-<li><div class="stand"><span class="book"><img class="cover" src="images/accounting-for-canadians-for-dummies.jpg?v=b386b57b" alt="" width="94" height="119" loading="lazy" decoding="async"></span></div><b>Accounting For Canadians For Dummies</b><span>Cecile Laurin</span></li>
-<li><div class="stand"><span class="book"><img class="cover" src="images/calculus-for-dummies.jpg?v=157e0dc8" alt="" width="92" height="121" loading="lazy" decoding="async"></span></div><b>Calculus For Dummies</b><span>Mark Ryan</span></li>
-<li><div class="stand"><span class="book"><img class="cover" src="images/pre-calculus-for-dummies.jpg?v=560f4521" alt="" width="95" height="118" loading="lazy" decoding="async"></span></div><b>Pre-Calculus For Dummies</b><span>Mary Jane Sterling</span></li>
-<li><div class="stand"><span class="book"><img class="cover" src="images/the-man-who-solved-the-market.jpg?v=c9617176" alt="" width="86" height="130" loading="lazy" decoding="async"></span></div><b>The Man Who Solved the Market</b><span>Gregory Zuckerman</span></li>
-<li><div class="stand"><span class="book"><img class="cover" src="images/the-shopify-story.jpg?v=4fd6c578" alt="" width="87" height="129" loading="lazy" decoding="async"></span></div><b>The Shopify Story</b><span>Larry MacDonald</span></li>
+<li><div class="stand"><span class="book"><i class="now">Reading now</i><img class="cover" src="images/computer-science-from-scratch.jpg?v=d6c21cd9" alt="" width="92" height="122" loading="lazy" decoding="async"></span></div><b>Computer Science From Scratch</b><span>David Kopec</span></li>
+<li><div class="stand"><span class="book"><i class="now">Reading now</i><img class="cover" src="images/co-intelligence.jpg?v=d72d57bc" alt="" width="86" height="130" loading="lazy" decoding="async"></span></div><b>Co-Intelligence</b><span>Ethan Mollick</span></li>
+<li><div class="stand"><span class="book"><i class="now">Reading now</i><img class="cover" src="images/the-art-of-clean-code.jpg?v=64c5e79b" alt="" width="92" height="122" loading="lazy" decoding="async"></span></div><b>The Art of Clean Code</b><span>Christian Mayer</span></li>
+<li><div class="stand"><span class="book"><i class="now">Reading now</i><img class="cover" src="images/learning-modern-c-for-finance.jpg?v=06d8b2dd" alt="" width="92" height="121" loading="lazy" decoding="async"></span></div><b>Learning Modern C++ for Finance</b><span>Daniel Hanson</span></li>
+<li><div class="stand"><span class="book"><i class="now">Reading now</i><img class="cover" src="images/dive-into-algorithms.jpg?v=a4771704" alt="" width="92" height="122" loading="lazy" decoding="async"></span></div><b>Dive Into Algorithms</b><span>Bradford Tuckfield</span></li>
+<li><div class="stand"><span class="book"><i class="now">Reading now</i><img class="cover" src="images/math-for-programming.jpg?v=ebf6e48a" alt="" width="92" height="122" loading="lazy" decoding="async"></span></div><b>Math for Programming</b><span>Ronald T. Kneusel</span></li>
+<li><div class="stand"><span class="book"><img class="cover" src="images/designing-data-intensive-applications.jpg?v=e3b7cd1f" alt="" width="92" height="121" loading="lazy" decoding="async"></span></div><b>Designing Data-Intensive Applications</b><span>Martin Kleppmann</span></li>
+<li><div class="stand"><span class="book"><img class="cover" src="images/math-for-security.jpg?v=5cbe8a3d" alt="" width="92" height="122" loading="lazy" decoding="async"></span></div><b>Math for Security</b><span>Daniel Reilly</span></li>
+<li><div class="stand"><span class="book"><img class="cover" src="images/modern-c.jpg?v=46b1075c" alt="" width="95" height="118" loading="lazy" decoding="async"></span></div><b>Modern C</b><span>Jens Gustedt</span></li>
+<li><div class="stand"><span class="book"><img class="cover" src="images/cybersecurity-for-small-networks.jpg?v=e61692f8" alt="" width="92" height="122" loading="lazy" decoding="async"></span></div><b>Cybersecurity for Small Networks</b><span>Seth Enoka</span></li>
+<li><div class="stand"><span class="book"><img class="cover" src="images/ios-development-at-scale.jpg?v=413c178e" alt="" width="86" height="130" loading="lazy" decoding="async"></span></div><b>iOS Development at Scale</b><span>Eric Vennaro</span></li>
+<li><div class="stand"><span class="book"><img class="cover" src="images/face-with-tears-of-joy.jpg?v=eda865a1" alt="" width="86" height="130" loading="lazy" decoding="async"></span></div><b>Face with Tears of Joy</b><span>Keith Houston</span></li>
+<li><div class="stand"><span class="book"><img class="cover" src="images/spooky-canada.jpg?v=1b3ecbd1" alt="" width="85" height="131" loading="lazy" decoding="async"></span></div><b>Spooky Canada</b><span>S.E. Schlosser</span></li>
 <li><div class="stand"><span class="book"><img class="cover" src="images/the-contrarian.jpg?v=8aac2552" alt="" width="86" height="130" loading="lazy" decoding="async"></span></div><b>The Contrarian</b><span>Max Chafkin</span></li>
-<li><div class="stand"><span class="book"><img class="cover" src="images/super-pumped.jpg?v=598ba760" alt="" width="86" height="130" loading="lazy" decoding="async"></span></div><b>Super Pumped</b><span>Mike Isaac</span></li>
-<li><div class="stand"><span class="book"><img class="cover" src="images/the-undoing-project.jpg?v=8f85843a" alt="" width="86" height="130" loading="lazy" decoding="async"></span></div><b>The Undoing Project</b><span>Michael Lewis</span></li>
-<li><div class="stand"><span class="book"><img class="cover" src="images/boomerang.jpg?v=40e5bda5" alt="" width="86" height="130" loading="lazy" decoding="async"></span></div><b>Boomerang</b><span>Michael Lewis</span></li>
-<li><div class="stand"><span class="book"><img class="cover" src="images/flash-boys.jpg?v=f5d9486a" alt="" width="84" height="133" loading="lazy" decoding="async"></span></div><b>Flash Boys</b><span>Michael Lewis</span></li>
-<li><div class="stand"><span class="book"><img class="cover" src="images/the-new-new-thing.jpg?v=a5641455" alt="" width="85" height="132" loading="lazy" decoding="async"></span></div><b>The New New Thing</b><span>Michael Lewis</span></li>
-<li><div class="stand"><span class="book"><img class="cover" src="images/panic.jpg?v=3c044af4" alt="" width="86" height="130" loading="lazy" decoding="async"></span></div><b>Panic</b><span>Michael Lewis</span></li>
-<li><div class="stand"><span class="book"><img class="cover" src="images/after-steve.jpg?v=d06f923d" alt="" width="86" height="130" loading="lazy" decoding="async"></span></div><b>After Steve</b><span>Tripp Mickle</span></li>
+<li><div class="stand"><span class="book"><img class="cover" src="images/writing-a-c-compiler.jpg?v=0f74fd66" alt="" width="92" height="122" loading="lazy" decoding="async"></span></div><b>Writing a C Compiler</b><span>Nora Sandler</span></li>
+<li><div class="stand"><span class="book"><img class="cover" src="images/hackers-painters.jpg?v=70a7edf5" alt="" width="85" height="132" loading="lazy" decoding="async"></span></div><b>Hackers &amp; Painters</b><span>Paul Graham</span></li>
+<li><div class="stand"><span class="book"><img class="cover" src="images/effective-c.jpg?v=6684f98e" alt="" width="92" height="122" loading="lazy" decoding="async"></span></div><b>Effective C</b><span>Robert C. Seacord</span></li>
+<li><div class="stand"><span class="book"><img class="cover" src="images/boomerang.jpg?v=ecce1c29" alt="" width="86" height="130" loading="lazy" decoding="async"></span></div><b>Boomerang</b><span>Michael Lewis</span></li>
 <li><div class="stand"><span class="book"><img class="cover" src="images/fiend.jpg?v=66cced7e" alt="" width="85" height="132" loading="lazy" decoding="async"></span></div><b>Fiend</b><span>Peter Stenson</span></li>
-<li><div class="stand"><span class="book"><img class="cover" src="images/hackers-painters.jpg?v=9261ec39" alt="" width="84" height="134" loading="lazy" decoding="async"></span></div><b>Hackers &amp; Painters</b><span>Paul Graham</span></li>
 <li><div class="stand"><span class="book"><img class="cover" src="images/the-ultimate-hitchhiker-s-guide-to-the-galaxy.jpg?v=9d980118" alt="" width="86" height="130" loading="lazy" decoding="async"></span></div><b>The Ultimate Hitchhiker&#x27;s Guide to the Galaxy</b><span>Douglas Adams</span></li>
-<li><div class="stand"><span class="book"><img class="cover" src="images/accidentally-wes-anderson.jpg?v=2ab840a4" alt="" width="95" height="118" loading="lazy" decoding="async"></span></div><b>Accidentally Wes Anderson</b><span>Wally Koval</span></li>
-<li><div class="stand"><span class="book"><img class="cover" src="images/effective-c.jpg?v=1afe13e0" alt="" width="92" height="122" loading="lazy" decoding="async"></span></div><b>Effective C</b><span>Robert C. Seacord</span></li>
-<li><div class="stand"><span class="book"><img class="cover" src="images/writing-a-c-compiler.jpg?v=2d52dc75" alt="" width="92" height="122" loading="lazy" decoding="async"></span></div><b>Writing a C Compiler</b><span>Nora Sandler</span></li>
-<li><div class="stand"><span class="book"><img class="cover" src="images/chatgpt-for-dummies.jpg?v=1a3bcdff" alt="" width="95" height="118" loading="lazy" decoding="async"></span></div><b>ChatGPT For Dummies</b><span>Pam Baker</span></li>
+<li><div class="stand"><span class="book"><img class="cover" src="images/the-new-new-thing.jpg?v=a5641455" alt="" width="85" height="132" loading="lazy" decoding="async"></span></div><b>The New New Thing</b><span>Michael Lewis</span></li>
+<li><div class="stand"><span class="book"><img class="cover" src="images/accidentally-wes-anderson.jpg?v=0f664fc4" alt="" width="95" height="118" loading="lazy" decoding="async"></span></div><b>Accidentally Wes Anderson</b><span>Wally Koval</span></li>
+<li><div class="stand"><span class="book"><img class="cover" src="images/calculus-for-dummies.jpg?v=8782b474" alt="" width="94" height="119" loading="lazy" decoding="async"></span></div><b>Calculus For Dummies</b><span>Mark Ryan</span></li>
+<li><div class="stand"><span class="book"><img class="cover" src="images/pre-calculus-for-dummies.jpg?v=d69923df" alt="" width="95" height="118" loading="lazy" decoding="async"></span></div><b>Pre-Calculus For Dummies</b><span>Mary Jane Sterling</span></li>
 </ul>
 </section>
 <section class="shelf" id="the-rest" aria-labelledby="h-the-rest">
@@ -306,7 +309,7 @@ main{max-width:1068px;margin:0 auto;padding:48px max(20px,env(safe-area-inset-le
     <p>Things is a page from Jaybulb, one person in Vancouver, BC making apps, games and tools.</p>
   </div>
   <nav aria-label="Elsewhere"><a href="https://jaybulb.com/#apps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Apps</a><a href="https://github.com/nulljosh/things"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5"/></svg>GitHub</a><a href="mailto:info@jaybulb.com"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM4 7l8 6 8-6"/></svg>Email</a></nav>
-  <small>&copy; 2026 Joshua Trommel &middot; Made in Vancouver, BC &middot; <a href="/privacy">Privacy</a> &middot; Updated 25 Dec 2026 &middot; v1.10.1</small>
+  <small>&copy; 2026 Joshua Trommel &middot; Made in Vancouver, BC &middot; <a href="/privacy">Privacy</a> &middot; Updated 25 Dec 2026 &middot; v1.11.0</small>
   <canvas aria-hidden="true"></canvas>
 </footer>
 

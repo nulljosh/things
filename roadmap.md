@@ -18,7 +18,7 @@ Then the `apple` checks over every screen (8pt grid, radii, type scale, 48pt con
 ## Ingested 2026-12-13
 
 ## Ingested 2026-12-14
-- [ ] (Things) "Books currently are mostly read": the books shown are mostly ones already read. Q: mark them read, or swap in current ones?
+- [x] (Things) "Books currently are mostly read": the books shown are mostly ones already read. Swapped in current ones from Goodreads (1.11.0).
 - [x] (Things) Taylor acoustic is darker mahogany (1.10.0)
 
 ## Ingested 2026-12-19
