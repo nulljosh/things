@@ -23,3 +23,7 @@ Then the `apple` checks over every screen (8pt grid, radii, type scale, 48pt con
 
 ## Ingested 2026-12-19
 - [x] (Note "Things") JBL is a go: small square blue speaker. (1.10.0)
+
+## Asked 2026-12-25
+- [x] The jeans are Polos, the lighter blue pair; no Levi's (1.11.1)
+- [x] The Herschel diamond belongs on the bottom pouch (1.10.1)
