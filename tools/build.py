@@ -73,12 +73,16 @@ def main():
     author, n = collections.Counter(it['by'] for s in data if s['shelf'] == 'Books' for it in s['items'] if it.get('by')).most_common(1)[0]
     brands = len({it['by'] for s in data if s['shelf'] != 'Books' for it in s['items'] if it.get('by')})
     # the objects that float around the headline: icon, x%, y%, depth 1-3, size px, tilt deg, then x%, y%, size on a phone (None: not on phones)
-    sky = [('mac-mini-m4', 9, 14, 2, 118, -6, (17, 17, 84)), ('acoustic-guitar', 90, 25, 3, 138, 8, (85, 19, 56)), ('yeti', 12, 68, 3, 104, 4, (15, 88, 50)),
+    sky = [('mac-mini-m4', 9, 14, 2, 118, -6, (17, 17, 84)), ('acoustic-guitar', 90, 25, 3, 138, 8, (85, 18, 54)), ('yeti', 12, 68, 3, 104, 4, (15, 88, 50)),
            ('apple-watch-ultra', 88, 67, 2, 96, -8, (51, 17, 56)), ('992', 5.5, 42, 1, 92, 10, None), ('classic-pencils', 95, 48, 1, 78, -14, None),
            ('yankees-cap', 23, 21, 1, 74, 6, None), ('studio3', 71, 86, 1, 84, 12, None), ('notebook', 29, 88, 2, 80, -10, (49, 89, 56)),
            ('pinocchio-puppet', 76, 17, 1, 70, -4, None), ('tortoise-shell-rounds', 50, 93, 1, 84, 0, None), ('air96-v2', 91, 88, 2, 120, -6, (82, 89, 88))]
-    sky_html = '\n'.join(f'<img class="float d{d}{" ph" if ph else ""}" src="{ver(f'images/icons/{n}.webp')}" alt="" style="--x:{x}%;--y:{y}%;--w:{w}px;--r:{r}deg;--dl:-{i * 1.7 % 6:.1f}s'
-                         + (f';--px:{ph[0]}%;--py:{ph[1]}%;--pw:{ph[2]}px' if ph else '') + '">' for i, (n, x, y, d, w, r, ph) in enumerate(sky))
+    def float_img(i, n, x, y, d, w, r, ph):
+        W, H = webp_size(os.path.join(ROOT, f'images/icons/{n}.webp'))
+        phone = f';--px:{ph[0]}%;--py:{ph[1]}%;--pw:{ph[2]}px' if ph else ''
+        return (f'<img class="float d{d}{" ph" if ph else ""}" src="{ver(f"images/icons/{n}.webp")}" alt="" width="{w}" height="{round(w * H / W)}" '
+                f'style="--x:{x}%;--y:{y}%;--w:{w}px;--ar:{H / W:.3f};--r:{r}deg;--dl:-{i * 1.7 % 6:.1f}s{phone}">')
+    sky_html = '\n'.join(float_img(i, *f) for i, f in enumerate(sky))
     nav = ''.join(f'<a href="#{slug(s["shelf"])}">{e(s["shelf"])}</a>' for s in data)
     shelves = '\n'.join(shelf(i + 1, s) for i, s in enumerate(data))
     page = open(os.path.join(ROOT, 'tools', 'page.html')).read()
