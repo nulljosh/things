@@ -3,7 +3,7 @@
 
 Icons are sized by visual area, not by box: a tall phone and a wide keyboard get the same amount of ink, so no
 object looks smaller than its neighbours. Counts in the title, hero and facts come from the list itself."""
-import json, os, re, struct, html, datetime, hashlib, collections
+import json, os, re, struct, html, datetime, hashlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 AREA, MAX_W, MAX_H = 104 * 76, 150, 112   # css px
@@ -70,7 +70,7 @@ def main():
     data = json.load(open(os.path.join(ROOT, 'things.json')))
     total = sum(len(s['items']) for s in data)
     books = sum(len(s['items']) for s in data if s['shelf'] == 'Books')
-    author, n = collections.Counter(it['by'] for s in data if s['shelf'] == 'Books' for it in s['items'] if it.get('by')).most_common(1)[0]
+    now = sum(bool(it.get('reading')) for s in data if s['shelf'] == 'Books' for it in s['items'])
     brands = len({it['by'] for s in data if s['shelf'] != 'Books' for it in s['items'] if it.get('by')})
     # the objects that float around the headline: icon, x%, y%, depth 1-3, size px, tilt deg, then x%, y%, size on a phone (None: not on phones)
     sky = [('mac-mini-m4', 9, 14, 2, 118, -6, (17, 17, 84)), ('acoustic-guitar', 90, 25, 3, 138, 8, (85, 18, 54)), ('yeti', 12, 68, 3, 104, 4, (15, 88, 50)),
@@ -86,7 +86,7 @@ def main():
     nav = ''.join(f'<a href="#{slug(s["shelf"])}">{e(s["shelf"])}</a>' for s in data)
     shelves = '\n'.join(shelf(i + 1, s) for i, s in enumerate(data))
     page = open(os.path.join(ROOT, 'tools', 'page.html')).read()
-    for k, v in {'TOTAL': str(total), 'SHELVES': str(len(data)), 'BOOKS': str(books), 'BRANDS': str(brands), 'BOOKLINE': f'books, {n} by {e(author)}',
+    for k, v in {'TOTAL': str(total), 'SHELVES': str(len(data)), 'BOOKS': str(books), 'BRANDS': str(brands), 'BOOKLINE': f'books, {now} on the go' if now else 'books',
                  'TOKENS': ver('brand/tokens.css'), 'OG': ver('pwa/og-image.jpg'), 'NAV': nav, 'SKY': sky_html, 'LIST': shelves,
                  'VERSION': open(os.path.join(ROOT, 'VERSION')).read().strip(),
                  'UPDATED': datetime.date.today().strftime('%-d %b %Y')}.items():

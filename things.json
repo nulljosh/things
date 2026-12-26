@@ -151,32 +151,133 @@
   "shelf": "Books",
   "items": [
    {
-    "name": "Einstein and Relativity: The Big Idea",
-    "by": "Paul Strathern",
-    "img": "images/einstein-and-relativity-the-big-idea.jpg",
-    "goodreads": "340124",
+    "name": "Computer Science From Scratch",
+    "by": "David Kopec",
+    "img": "images/computer-science-from-scratch.jpg",
+    "goodreads": "229116401",
     "reading": true
    },
    {
-    "name": "Video Game Design For Dummies",
-    "img": "images/video-game-design-for-dummies.jpg",
+    "name": "Co-Intelligence",
+    "by": "Ethan Mollick",
+    "img": "images/co-intelligence.jpg",
+    "goodreads": "198678736",
     "reading": true
    },
    {
-    "name": "Claude For Dummies",
-    "by": "Stephanie Diamond",
-    "img": "images/claude-for-dummies.svg",
+    "name": "The Art of Clean Code",
+    "by": "Christian Mayer",
+    "img": "images/the-art-of-clean-code.jpg",
+    "goodreads": "58680289",
     "reading": true
    },
    {
-    "name": "Trading For Canadians For Dummies",
-    "by": "Michael Griffis",
-    "img": "images/trading-for-canadians-for-dummies.jpg"
+    "name": "Learning Modern C++ for Finance",
+    "by": "Daniel Hanson",
+    "img": "images/learning-modern-c-for-finance.jpg",
+    "goodreads": "78183635",
+    "reading": true
    },
    {
-    "name": "Accounting For Canadians For Dummies",
-    "by": "Cecile Laurin",
-    "img": "images/accounting-for-canadians-for-dummies.jpg"
+    "name": "Dive Into Algorithms",
+    "by": "Bradford Tuckfield",
+    "img": "images/dive-into-algorithms.jpg",
+    "goodreads": "57893312",
+    "reading": true
+   },
+   {
+    "name": "Math for Programming",
+    "by": "Ronald T. Kneusel",
+    "img": "images/math-for-programming.jpg",
+    "goodreads": "198139902",
+    "reading": true
+   },
+   {
+    "name": "Designing Data-Intensive Applications",
+    "by": "Martin Kleppmann",
+    "img": "images/designing-data-intensive-applications.jpg",
+    "goodreads": "23463279"
+   },
+   {
+    "name": "Math for Security",
+    "by": "Daniel Reilly",
+    "img": "images/math-for-security.jpg",
+    "goodreads": "61907887"
+   },
+   {
+    "name": "Modern C",
+    "by": "Jens Gustedt",
+    "img": "images/modern-c.jpg",
+    "goodreads": "25097722"
+   },
+   {
+    "name": "Cybersecurity for Small Networks",
+    "by": "Seth Enoka",
+    "img": "images/cybersecurity-for-small-networks.jpg",
+    "goodreads": "62849933"
+   },
+   {
+    "name": "iOS Development at Scale",
+    "by": "Eric Vennaro",
+    "img": "images/ios-development-at-scale.jpg",
+    "goodreads": "125872848"
+   },
+   {
+    "name": "Face with Tears of Joy",
+    "by": "Keith Houston",
+    "img": "images/face-with-tears-of-joy.jpg",
+    "goodreads": "218569802"
+   },
+   {
+    "name": "Spooky Canada",
+    "by": "S.E. Schlosser",
+    "img": "images/spooky-canada.jpg",
+    "goodreads": "2186510"
+   },
+   {
+    "name": "The Contrarian",
+    "by": "Max Chafkin",
+    "img": "images/the-contrarian.jpg"
+   },
+   {
+    "name": "Writing a C Compiler",
+    "by": "Nora Sandler",
+    "img": "images/writing-a-c-compiler.jpg"
+   },
+   {
+    "name": "Hackers & Painters",
+    "by": "Paul Graham",
+    "img": "images/hackers-painters.jpg"
+   },
+   {
+    "name": "Effective C",
+    "by": "Robert C. Seacord",
+    "img": "images/effective-c.jpg"
+   },
+   {
+    "name": "Boomerang",
+    "by": "Michael Lewis",
+    "img": "images/boomerang.jpg"
+   },
+   {
+    "name": "Fiend",
+    "by": "Peter Stenson",
+    "img": "images/fiend.jpg"
+   },
+   {
+    "name": "The Ultimate Hitchhiker's Guide to the Galaxy",
+    "by": "Douglas Adams",
+    "img": "images/the-ultimate-hitchhiker-s-guide-to-the-galaxy.jpg"
+   },
+   {
+    "name": "The New New Thing",
+    "by": "Michael Lewis",
+    "img": "images/the-new-new-thing.jpg"
+   },
+   {
+    "name": "Accidentally Wes Anderson",
+    "by": "Wally Koval",
+    "img": "images/accidentally-wes-anderson.jpg"
    },
    {
     "name": "Calculus For Dummies",
@@ -187,91 +288,6 @@
     "name": "Pre-Calculus For Dummies",
     "by": "Mary Jane Sterling",
     "img": "images/pre-calculus-for-dummies.jpg"
-   },
-   {
-    "name": "The Man Who Solved the Market",
-    "by": "Gregory Zuckerman",
-    "img": "images/the-man-who-solved-the-market.jpg"
-   },
-   {
-    "name": "The Shopify Story",
-    "by": "Larry MacDonald",
-    "img": "images/the-shopify-story.jpg"
-   },
-   {
-    "name": "The Contrarian",
-    "by": "Max Chafkin",
-    "img": "images/the-contrarian.jpg"
-   },
-   {
-    "name": "Super Pumped",
-    "by": "Mike Isaac",
-    "img": "images/super-pumped.jpg"
-   },
-   {
-    "name": "The Undoing Project",
-    "by": "Michael Lewis",
-    "img": "images/the-undoing-project.jpg"
-   },
-   {
-    "name": "Boomerang",
-    "by": "Michael Lewis",
-    "img": "images/boomerang.jpg"
-   },
-   {
-    "name": "Flash Boys",
-    "by": "Michael Lewis",
-    "img": "images/flash-boys.jpg"
-   },
-   {
-    "name": "The New New Thing",
-    "by": "Michael Lewis",
-    "img": "images/the-new-new-thing.jpg"
-   },
-   {
-    "name": "Panic",
-    "by": "Michael Lewis",
-    "img": "images/panic.jpg"
-   },
-   {
-    "name": "After Steve",
-    "by": "Tripp Mickle",
-    "img": "images/after-steve.jpg"
-   },
-   {
-    "name": "Fiend",
-    "by": "Peter Stenson",
-    "img": "images/fiend.jpg"
-   },
-   {
-    "name": "Hackers & Painters",
-    "by": "Paul Graham",
-    "img": "images/hackers-painters.jpg"
-   },
-   {
-    "name": "The Ultimate Hitchhiker's Guide to the Galaxy",
-    "by": "Douglas Adams",
-    "img": "images/the-ultimate-hitchhiker-s-guide-to-the-galaxy.jpg"
-   },
-   {
-    "name": "Accidentally Wes Anderson",
-    "by": "Wally Koval",
-    "img": "images/accidentally-wes-anderson.jpg"
-   },
-   {
-    "name": "Effective C",
-    "by": "Robert C. Seacord",
-    "img": "images/effective-c.jpg"
-   },
-   {
-    "name": "Writing a C Compiler",
-    "by": "Nora Sandler",
-    "img": "images/writing-a-c-compiler.jpg"
-   },
-   {
-    "name": "ChatGPT For Dummies",
-    "by": "Pam Baker",
-    "img": "images/chatgpt-for-dummies.jpg"
    }
   ]
  },
